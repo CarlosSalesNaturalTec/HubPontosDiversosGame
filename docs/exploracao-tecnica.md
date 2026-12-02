@@ -1,7 +1,23 @@
 # Exploração Técnica e Elicitação — Travessia de Conexões
 
 > Documento de exploração (pré-especificação). Base: `docs/prd_final.md`.
-> Data: 02/12/2026 · Status: **aguardando respostas da Seção 6**
+> Data: 02/12/2026 · Status: **decisões principais tomadas — Onda 0 em andamento**
+
+---
+
+## 0. Decisões registradas (02/12/2026)
+
+| # | Decisão | Origem |
+|---|---|---|
+| D1 | Entrega em ondas conforme Seção 5 | Cliente (Q1) |
+| D2 | Stack da Seção 2 aprovada | Cliente |
+| D3 | Projeto GCP em conta administrada pela **Natural Tecnologia** | Cliente (Q3) |
+| D4 | **Sem domínio próprio** no MVP — URL padrão do Cloud Run (`*.run.app`); QR codes apontam para ela | Cliente (Q5) |
+| D5 | Sem manual de marca/fontes oficiais; logo será enviado em PDF. Tipografia: **Fraunces** (títulos) + **Inter** (texto) | Cliente (Q11) |
+| D6 | Mesmo evento: **e-mail prevalece**; WhatsApp do contato é atualizado | Cliente (Q12) |
+| D7 | Região `southamerica-east1`; Cloud SQL zonal com backup diário + PITR (HA regional opcional via `SQL_HA=REGIONAL`) | Padrão técnico (Q4/Q6) |
+
+**Pendentes:** planilha `Mapa_...xlsx` (bloqueia carga inicial), PDF do logo, Q2, Q7, Q9, Q10, Q13–Q17.
 
 ---
 

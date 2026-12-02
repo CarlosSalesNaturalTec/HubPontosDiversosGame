@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+/*
+ * Tokens de marca (RNF-07). Paleta exclusiva do briefing.
+ * Acentos claros (amarelo, verde, laranja) NUNCA como texto sobre fundo claro.
+ */
+:root {
+  --hub-roxo: #602898;
+  --hub-indigo: #281060;
+  --hub-lilas: #b4a7d6;
+  --hub-cinza: #eaeaea;
+  --hub-azul: #0890d0;
+  --hub-laranja: #f08000;
+  --hub-vermelho: #f04810;
+  --hub-magenta: #e01050;
+  --hub-amarelo: #f8c010;
+  --hub-verde: #60a828;
+
+  /* Papéis semânticos */
+  --surface: var(--hub-cinza);
+  --surface-raised: #ffffff;
+  --ink: var(--hub-indigo); /* 14.9:1 sobre branco */
+  --ink-muted: #4a3d73; /* ≥ 7:1 sobre #EAEAEA */
+  --brand: var(--hub-roxo); /* 9.4:1 sobre branco */
+  --on-brand: #ffffff;
+  --focus: var(--hub-azul);
+  --ok: #2f6b10; /* verde escurecido p/ texto (≥ 4.5:1) */
+  --danger: #b0103f; /* magenta escurecido p/ texto */
+
+  --radius: 1.25rem;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Alto contraste (toggle do visitante, RNF-06) */
+:root[data-contrast="high"] {
+  --surface: #ffffff;
+  --surface-raised: #ffffff;
+  --ink: #000000;
+  --ink-muted: #000000;
+  --brand: var(--hub-indigo);
+  --focus: #000000;
+}
+
+/* Tamanho de texto (A / A+ / A++) até 200% */
+:root[data-text-size="lg"] { font-size: 125%; }
+:root[data-text-size="xl"] { font-size: 150%; }
+
+@theme inline {
+  --color-surface: var(--surface);
+  --color-raised: var(--surface-raised);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-brand: var(--brand);
+  --color-on-brand: var(--on-brand);
+  --color-indigo: var(--hub-indigo);
+  --color-lilas: var(--hub-lilas);
+  --color-azul: var(--hub-azul);
+  --color-laranja: var(--hub-laranja);
+  --color-vermelho: var(--hub-vermelho);
+  --color-magenta: var(--hub-magenta);
+  --color-amarelo: var(--hub-amarelo);
+  --color-verde: var(--hub-verde);
+  --color-ok: var(--ok);
+  --color-danger: var(--danger);
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-fraunces);
+  --radius-card: var(--radius);
+}
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-inter), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: 0.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
