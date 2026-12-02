@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 /** Assinatura visual: pontos nas cores do logo (decorativo). */
 const DOTS = ["bg-azul", "bg-laranja", "bg-vermelho", "bg-magenta", "bg-amarelo", "bg-verde"];
 
@@ -11,19 +13,22 @@ export function BrandDots({ className = "" }: { className?: string }) {
   );
 }
 
-/** Marca textual até recebermos o logo em vetor. */
+/** Logomarca oficial (public/logo-pontos-diversos.png, 224×182). Em fundo escuro vai sobre um selo branco. */
 export function Wordmark({ tone = "dark" }: { tone?: "dark" | "light" }) {
-  return (
-    <span
-      className={`inline-flex items-center gap-2 text-sm font-semibold tracking-wide ${
-        tone === "light" ? "text-white" : "text-indigo"
-      }`}
-    >
-      <span className="hidden sm:inline-flex">
-        <BrandDots />
-      </span>
-      <span>HUB Pontos Diversos</span>
-    </span>
+  const logo = (
+    <Image
+      src="/logo-pontos-diversos.png"
+      alt="HUB Pontos Diversos"
+      width={224}
+      height={182}
+      priority
+      className="h-14 w-auto sm:h-16"
+    />
+  );
+  return tone === "light" ? (
+    <span className="inline-flex rounded-xl bg-white px-2 py-1 shadow-sm">{logo}</span>
+  ) : (
+    <span className="inline-flex">{logo}</span>
   );
 }
 
