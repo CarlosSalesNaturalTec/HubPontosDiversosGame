@@ -54,7 +54,6 @@ export function A11yToolbar({ tone = "light" }: { tone?: "light" | "dark" }) {
         <button
           key={s.v}
           type="button"
-          aria-label={s.aria}
           aria-pressed={size === s.v}
           onClick={() => {
             setSize(s.v);
@@ -63,6 +62,7 @@ export function A11yToolbar({ tone = "light" }: { tone?: "light" | "dark" }) {
           className={`${base} ${size === s.v ? on : idle}`}
         >
           {s.label}
+          <span className="sr-only"> — {s.aria}</span>
         </button>
       ))}
       <button

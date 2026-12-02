@@ -70,11 +70,14 @@
 html { -webkit-text-size-adjust: 100%; }
 
 body {
+  overflow-wrap: break-word;
   background: var(--surface);
   color: var(--ink);
   font-family: var(--font-inter), system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
+
+:where(h1, h2, button) { hyphens: auto; }
 
 :focus-visible {
   outline: 3px solid var(--focus);
@@ -129,16 +132,16 @@ body {
 /* ─── Componentes ─── */
 @layer components {
   .btn-primary {
-    @apply inline-flex min-h-13 items-center justify-center rounded-full bg-brand px-8 text-lg font-semibold text-on-brand shadow-md shadow-indigo/20 transition-[background-color,transform,opacity] duration-200 hover:bg-indigo active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-45 disabled:shadow-none;
+    @apply inline-flex min-h-13 min-w-0 items-center justify-center rounded-full bg-brand px-5 py-2 text-center text-lg sm:px-8 font-semibold text-on-brand shadow-md shadow-indigo/20 transition-[background-color,transform,opacity] duration-200 hover:bg-indigo active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-45 disabled:shadow-none;
   }
   .btn-secondary {
-    @apply inline-flex min-h-13 items-center justify-center rounded-full border-2 border-indigo/20 bg-raised px-6 text-lg font-semibold text-indigo transition-colors hover:border-indigo/40;
+    @apply inline-flex min-h-13 min-w-0 items-center justify-center rounded-full border-2 border-indigo/20 bg-raised px-5 py-2 text-lg sm:px-6 font-semibold text-indigo transition-colors hover:border-indigo/40;
   }
   .btn-ghost {
     @apply inline-flex min-h-11 items-center rounded-full px-2 font-semibold text-brand hover:underline;
   }
   .choice-card {
-    @apply relative flex min-h-16 cursor-pointer items-start gap-4 rounded-2xl border-2 border-transparent bg-raised px-5 py-4 shadow-sm transition-[border-color,box-shadow,transform] duration-200 hover:border-lilas active:scale-[0.99];
+    @apply relative flex min-h-16 min-w-0 cursor-pointer items-start gap-4 rounded-2xl border-2 border-transparent bg-raised px-5 py-4 shadow-sm transition-[border-color,box-shadow,transform] duration-200 hover:border-lilas active:scale-[0.99];
   }
   .choice-card:has(input:checked) {
     @apply border-brand shadow-md shadow-indigo/10;

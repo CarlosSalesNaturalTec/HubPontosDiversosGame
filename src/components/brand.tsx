@@ -15,7 +15,7 @@ export function BrandDots({ className = "" }: { className?: string }) {
 export function Wordmark({ tone = "dark" }: { tone?: "dark" | "light" }) {
   return (
     <span
-      className={`inline-flex items-center gap-2 text-sm font-semibold tracking-wide whitespace-nowrap ${
+      className={`inline-flex items-center gap-2 text-sm font-semibold tracking-wide ${
         tone === "light" ? "text-white" : "text-indigo"
       }`}
     >

@@ -232,7 +232,7 @@ export function Journey(props: JourneyProps) {
 
       {s.step !== "welcome" && (
         <div className="mx-auto flex min-h-dvh max-w-2xl flex-col px-4 pb-32 sm:px-6">
-          <header className="flex items-center justify-between gap-2 py-4">
+          <header className="flex flex-wrap items-center justify-between gap-2 py-4">
             <Wordmark />
             <A11yToolbar />
           </header>
@@ -327,7 +327,7 @@ export function Journey(props: JourneyProps) {
               aria-label="Navegação da jornada"
               className="fixed inset-x-0 bottom-0 border-t border-indigo/10 bg-surface/90 backdrop-blur"
             >
-              <div className="mx-auto flex max-w-2xl gap-3 px-4 py-3 sm:px-6">
+              <div className="mx-auto flex max-w-2xl flex-wrap gap-3 px-4 py-3 sm:px-6">
                 {(s.step === "profile" || s.step === "needs") && (
                   <button
                     type="button"
@@ -419,7 +419,7 @@ function Welcome(p: {
         aria-hidden
         className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-2/3 bg-gradient-to-t from-[#1c0b45] to-transparent"
       />
-      <header className="mx-auto flex w-full max-w-2xl items-center justify-between px-4 py-4 sm:px-6">
+      <header className="mx-auto flex w-full max-w-2xl flex-wrap items-center justify-between gap-2 px-4 py-4 sm:px-6">
         <Wordmark tone="light" />
         <A11yToolbar tone="dark" />
       </header>
@@ -481,7 +481,7 @@ function StepProfile(p: {
               className="sr-only"
             />
             <span className="choice-mark rounded-full" aria-hidden />
-            <span className="flex-1">
+            <span className="min-w-0 flex-1">
               <span className="block text-lg leading-snug font-semibold text-indigo">{pr.name}</span>
               {pr.description && <span className="mt-1 block text-ink-muted">{pr.description}</span>}
             </span>
@@ -539,7 +539,7 @@ function StepNeeds(p: {
                 className="sr-only"
               />
               <span className="choice-mark rounded-md" aria-hidden />
-              <span className="flex-1 text-lg leading-snug font-medium text-indigo">{n.name}</span>
+              <span className="min-w-0 flex-1 text-lg leading-snug font-medium text-indigo">{n.name}</span>
             </label>
           );
         })}
@@ -633,7 +633,7 @@ function StepRegister(p: {
             }
           />
         ))}
-        <div className="grid grid-cols-[1fr_7rem] gap-3">
+        <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,6rem)] gap-3">
           <Field
             name="city"
             label="Cidade"
@@ -726,7 +726,7 @@ function StepRegister(p: {
 
       {offline && (
         <div role="alert" className="mt-5 flex flex-wrap items-center gap-3 rounded-xl bg-indigo px-4 py-3 text-white">
-          <span className="flex-1">{t("cadastro_sem_conexao") || "Sem conexão. Tente novamente."}</span>
+          <span className="min-w-0 flex-1">{t("cadastro_sem_conexao") || "Sem conexão. Tente novamente."}</span>
           <button type="button" onClick={() => submit()} className="rounded-full bg-white px-5 py-2 font-semibold text-indigo">
             Tentar de novo
           </button>
@@ -864,7 +864,7 @@ function StepSpin(p: {
       <h1
         ref={p.headingRef}
         tabIndex={-1}
-        className="font-display text-3xl leading-tight font-semibold text-balance outline-none sm:text-4xl"
+        className="font-display text-[min(1.875rem,9.5vw)] leading-tight font-semibold text-balance outline-none sm:text-4xl"
       >
         {t("roleta_titulo")}
       </h1>
@@ -876,19 +876,19 @@ function StepSpin(p: {
         </p>
       )}
 
-      <div className="mt-8 grid items-center gap-6 rounded-3xl bg-white p-6 text-indigo sm:grid-cols-[1fr_auto]">
+      <div className="mt-8 grid min-w-0 items-center gap-6 rounded-3xl bg-white p-5 text-indigo sm:grid-cols-[1fr_auto] sm:p-6">
         <div>
           {result.firstName && <p className="text-lg font-semibold">{result.firstName}</p>}
           <p className="mt-1 text-sm font-medium tracking-[0.18em] text-ink-muted uppercase">Seu código</p>
           <p
-            className="mt-1 font-mono text-5xl font-bold tracking-[0.25em] sm:text-6xl"
+            className="mt-1 font-mono text-[min(3.5rem,12vw)] leading-tight font-bold tracking-[0.2em] whitespace-nowrap"
             aria-label={`Código: ${result.code.split("").join(" ")}`}
           >
             {result.code}
           </p>
         </div>
         <div
-          className="mx-auto w-40 sm:w-36"
+          className="mx-auto w-full max-w-40 [&>svg]:h-auto [&>svg]:w-full"
           role="img"
           aria-label="QR code para a equipe validar seu giro"
           dangerouslySetInnerHTML={{ __html: result.qrSvg }}
@@ -899,7 +899,7 @@ function StepSpin(p: {
         <button
           type="button"
           onClick={p.onComplete}
-          className="mt-8 min-h-14 w-full rounded-full bg-amarelo px-6 text-lg font-bold text-indigo shadow-lg shadow-black/20"
+          className="mt-8 min-h-14 w-full rounded-3xl bg-amarelo px-4 py-3 text-[min(1.125rem,6.5vw)] font-bold text-indigo shadow-lg shadow-black/20"
         >
           {t("roleta_botao")}
         </button>

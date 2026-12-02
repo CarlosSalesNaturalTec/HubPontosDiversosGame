@@ -6,6 +6,7 @@ export function Progress({ step, total = 5 }: { step: number; total?: number }) 
     <div className="flex items-center gap-3">
       <div
         role="progressbar"
+        aria-label="Progresso da jornada"
         aria-valuemin={1}
         aria-valuemax={total}
         aria-valuenow={step}
