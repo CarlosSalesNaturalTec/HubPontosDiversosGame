@@ -110,8 +110,7 @@ export async function getCurrentUser(): Promise<CurrentUser | null> {
     .where(and(eq(session.tokenHash, sha256(token)), gt(session.expiresAt, new Date())))
     .limit(1);
   if (!row || !row.active) return null; // US 6.1 C3: desativado perde acesso imediatamente
-  const { active: _active, ...user } = row;
-  return user;
+  return { id: row.id, name: row.name, email: row.email, role: row.role, mustChangePassword: row.mustChangePassword };
 }
 
 /** Para páginas: redireciona ao login se não autenticado/sem papel. */

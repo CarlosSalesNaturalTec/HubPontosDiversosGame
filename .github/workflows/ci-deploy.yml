@@ -48,6 +48,16 @@ jobs:
           docker build -t "$IMAGE" .
           docker push "$IMAGE"
           echo "IMAGE=$IMAGE" >> "$GITHUB_ENV"
+      - name: Migrações (Cloud Run Job)
+        run: |
+          gcloud run jobs deploy travessia-migrate \
+            --image "$IMAGE" --region "$REGION" \
+            --service-account "$RUNTIME_SA" \
+            --set-cloudsql-instances "$SQL_INSTANCE" \
+            --set-secrets "DATABASE_URL=database-url:latest" \
+            --command node --args dist-scripts/migrate.mjs \
+            --max-retries 0 --task-timeout 300
+          gcloud run jobs execute travessia-migrate --region "$REGION" --wait
       - name: Deploy Cloud Run
         run: |
           gcloud run deploy "$SERVICE" \

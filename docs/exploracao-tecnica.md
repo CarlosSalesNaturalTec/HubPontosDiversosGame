@@ -16,8 +16,12 @@
 | D5 | Sem manual de marca/fontes oficiais; logo será enviado em PDF. Tipografia: **Fraunces** (títulos) + **Inter** (texto) | Cliente (Q11) |
 | D6 | Mesmo evento: **e-mail prevalece**; WhatsApp do contato é atualizado | Cliente (Q12) |
 | D7 | Região `southamerica-east1`; Cloud SQL zonal com backup diário + PITR (HA regional opcional via `SQL_HA=REGIONAL`) | Padrão técnico (Q4/Q6) |
+| D8 | **Usuários criados pelo admin** com senha provisória (troca obrigatória no 1º acesso); sem e-mail de convite. Autenticação própria (scrypt + sessão em cookie) no lugar do Better Auth | Cliente (Q7) |
+| D9 | Validação da roleta por **código digitado e por QR**. O QR do visitante abre `/operador?c=CÓDIGO&e=evento` (funciona com a câmera nativa) e também pode ser lido pelo botão "Ler QR" | Cliente (Q15) |
+| D10 | Carga a partir de `Carga_Inicial_Game_HUB_Pontos_Diversos.xlsx` (v1, 01/12). **Tipos de parceria = necessidades do perfil P10**; soluções sem descrição → resultado mostra só o nome (Q10) | Planilha |
+| D11 | Animações em CSS (sem biblioteca Motion) para reduzir o JavaScript da página do visitante | Técnico (RNF-01) |
 
-**Pendentes:** planilha `Mapa_...xlsx` (bloqueia carga inicial), PDF do logo, Q2, Q7, Q9, Q10, Q13–Q17.
+**Pendentes:** PDF do logo, texto da política de dados (`politica_dados` está como [A SER FORNECIDO PELO HUB]), nome/local do evento de 10/12, Q2, Q9, Q13, Q14, Q16, Q17.
 
 ---
 

@@ -5,3 +5,4 @@ docs
 coverage
 *.md
 .env*
+dist-scripts

@@ -9,7 +9,7 @@ WORKDIR /app
 ENV NEXT_TELEMETRY_DISABLED=1
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
-RUN npm run build
+RUN npm run build && npm run build:scripts
 
 FROM node:22-alpine AS run
 WORKDIR /app
@@ -18,6 +18,9 @@ RUN addgroup -S app && adduser -S app -G app
 COPY --from=build --chown=app:app /app/.next/standalone ./
 COPY --from=build --chown=app:app /app/.next/static ./.next/static
 COPY --from=build --chown=app:app /app/public ./public
+# Migrações e carga inicial (executadas como Cloud Run Job)
+COPY --from=build --chown=app:app /app/dist-scripts ./dist-scripts
+COPY --from=build --chown=app:app /app/drizzle ./drizzle
 USER app
 EXPOSE 8080
 CMD ["node", "server.js"]
