@@ -90,3 +90,80 @@ body {
     scroll-behavior: auto !important;
   }
 }
+
+/* ─── Movimento sutil (desligado por prefers-reduced-motion acima) ─── */
+@keyframes tc-enter {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes tc-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.55; transform: scale(0.82); }
+}
+@keyframes tc-draw {
+  from { stroke-dasharray: 400; stroke-dashoffset: 400; }
+  to { stroke-dasharray: 400; stroke-dashoffset: 0; }
+}
+@keyframes tc-burst {
+  0% { transform: scale(0.6); opacity: 0.9; }
+  100% { transform: scale(1.9); opacity: 0; }
+}
+@keyframes tc-pop {
+  0% { transform: scale(0.85); opacity: 0; }
+  60% { transform: scale(1.04); opacity: 1; }
+  100% { transform: scale(1); }
+}
+.tc-enter { animation: tc-enter 0.45s var(--ease) both; }
+.tc-pulse { transform-box: fill-box; transform-origin: center; animation: tc-pulse 3.2s ease-in-out infinite; }
+.tc-draw { animation: tc-draw 2.4s var(--ease) both; }
+.tc-burst { animation: tc-burst 1.4s var(--ease) both; }
+.tc-pop { animation: tc-pop 0.7s var(--ease) both; }
+.tc-stagger > * { animation: tc-enter 0.45s var(--ease) both; }
+.tc-stagger > *:nth-child(2) { animation-delay: 40ms; }
+.tc-stagger > *:nth-child(3) { animation-delay: 80ms; }
+.tc-stagger > *:nth-child(4) { animation-delay: 120ms; }
+.tc-stagger > *:nth-child(5) { animation-delay: 160ms; }
+.tc-stagger > *:nth-child(6) { animation-delay: 200ms; }
+.tc-stagger > *:nth-child(n + 7) { animation-delay: 240ms; }
+
+/* ─── Componentes ─── */
+@layer components {
+  .btn-primary {
+    @apply inline-flex min-h-13 items-center justify-center rounded-full bg-brand px-8 text-lg font-semibold text-on-brand shadow-md shadow-indigo/20 transition-[background-color,transform,opacity] duration-200 hover:bg-indigo active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-45 disabled:shadow-none;
+  }
+  .btn-secondary {
+    @apply inline-flex min-h-13 items-center justify-center rounded-full border-2 border-indigo/20 bg-raised px-6 text-lg font-semibold text-indigo transition-colors hover:border-indigo/40;
+  }
+  .btn-ghost {
+    @apply inline-flex min-h-11 items-center rounded-full px-2 font-semibold text-brand hover:underline;
+  }
+  .choice-card {
+    @apply relative flex min-h-16 cursor-pointer items-start gap-4 rounded-2xl border-2 border-transparent bg-raised px-5 py-4 shadow-sm transition-[border-color,box-shadow,transform] duration-200 hover:border-lilas active:scale-[0.99];
+  }
+  .choice-card:has(input:checked) {
+    @apply border-brand shadow-md shadow-indigo/10;
+  }
+  .choice-card:has(input:focus-visible) {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+  }
+  .choice-mark {
+    @apply mt-1 grid size-6 shrink-0 place-items-center border-2 border-indigo/30 bg-raised transition-colors duration-200;
+  }
+  .choice-card:has(input:checked) .choice-mark {
+    @apply border-brand bg-brand;
+    box-shadow: inset 0 0 0 4px var(--surface-raised);
+  }
+  .field-input {
+    @apply min-h-12 w-full rounded-xl border-2 border-indigo/20 bg-raised px-4 text-lg text-ink transition-colors outline-none focus:border-brand;
+  }
+  .field-input[aria-invalid="true"] {
+    @apply border-danger;
+  }
+  .check-row {
+    @apply flex cursor-pointer items-start gap-4 text-ink;
+  }
+  .check-input {
+    @apply mt-0.5 size-6 shrink-0 cursor-pointer accent-[var(--brand)];
+  }
+}
