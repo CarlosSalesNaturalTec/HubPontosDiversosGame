@@ -827,6 +827,21 @@ function StepResult({ headingRef, t, result }: { headingRef: HeadingRef; t: (k: 
               </ul>
             </section>
           )}
+          {result.units?.length > 0 && (
+            <section className="mt-8" aria-labelledby="units-h">
+              <h2 id="units-h" className="text-xl font-semibold text-indigo">
+                {t("resultado_unidades") || "Unidades do HUB indicadas para você"}
+              </h2>
+              <ul className="tc-stagger mt-4 grid gap-3 sm:grid-cols-2">
+                {result.units.map((u) => (
+                  <li key={u.id} className="rounded-2xl border-2 border-brand/30 bg-raised px-5 py-4 shadow-sm">
+                    <span className="block text-lg leading-snug font-semibold text-indigo">{u.name}</span>
+                    {u.description && <span className="mt-1 block text-ink-muted">{u.description}</span>}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
           {result.alsoInterested.length > 0 && (
             <section className="mt-8" aria-labelledby="also-h">
               <h2 id="also-h" className="text-lg font-semibold text-ink-muted">

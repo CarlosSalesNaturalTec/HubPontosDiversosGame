@@ -2751,6 +2751,13 @@
    "limite": 40
   },
   {
+   "chave": "resultado_unidades",
+   "tela": "Resultado",
+   "elemento": "Título da seção",
+   "texto": "Unidades do HUB indicadas para você",
+   "limite": 50
+  },
+  {
    "chave": "resultado_complementar",
    "tela": "Resultado",
    "elemento": "Título da seção",

@@ -30,7 +30,7 @@ export interface ScoredSolution {
 export interface RecommendationResult {
   recommended: ScoredSolution[];
   alsoInterested: ScoredSolution[];
-  /** Unidades das soluções recomendadas (uso interno, RF-09). */
+  /** Unidades das soluções recomendadas (exibidas no resultado e registradas na jornada, RF-09). */
   unitIds: string[];
 }
 
