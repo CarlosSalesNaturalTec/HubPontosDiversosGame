@@ -85,7 +85,14 @@ d("serviços (integração)", () => {
     expect(r.recommended.length).toBeGreaterThan(0);
     expect(r.code).toMatch(/^[2-9A-HJKMNP-Z]{6}$/);
     expect(r.alreadySpun).toBe(false);
-    expect(JSON.stringify(r)).not.toMatch(/U0\d/); // RF-09: sem unidades para o visitante
+    // RF-09: unidades indicadas ao visitante = unidades das soluções recomendadas
+    const { eq } = await import("drizzle-orm");
+    const [stored] = await m.db.db
+      .select({ unitIds: m.schema.journey.unitIds })
+      .from(m.schema.journey)
+      .where(eq(m.schema.journey.id, journeyId));
+    expect(r.units.length).toBeGreaterThan(0);
+    expect(r.units.map((u) => u.id).sort()).toEqual([...(stored.unitIds ?? [])].sort());
 
     // Reenvio idempotente (retry após queda de conexão)
     const again = await m.journey.registerJourney(journeyId, "P02", ["N02-01"], reg());

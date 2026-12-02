@@ -367,7 +367,7 @@
 * **RF-06 Cadastro:** campos obrigatórios nome, e-mail, WhatsApp, organização, cidade e UF; consentimento obrigatório; aceite de comunicações opcional; identificação do contato no evento por e-mail ou WhatsApp (US 1.4).
 * **RF-07 Recomendação:** pontuação 2 (principal) / 1 (complementar) somada entre as necessidades escolhidas; até 5 soluções "Recomendado para você" (com ao menos uma ligação principal) e até 3 "Você também pode se interessar por"; desempate pela ordem definida pelo Administrador (US 1.5).
 * **RF-08 Título do perfil:** cada perfil possui título e descrição exibidos no resultado (US 1.5, US 3.1).
-* **RF-09 Unidades internas:** unidades nunca são exibidas ao visitante; são registradas por jornada a partir das soluções principais (US 1.5, US 5.2).
+* **RF-09 Unidades indicadas:** as unidades do Hub ligadas às soluções recomendadas são exibidas ao visitante no resultado, abaixo de "Recomendado para você", e registradas por jornada (US 1.5, US 5.2).
 * **RF-10 Código da roleta:** código de 6 caracteres sem caracteres ambíguos, único por contato e evento; um giro por contato por evento (US 1.6, US 2.1).
 * **RF-11 Validação de giro:** consulta e registro de giro pelo Operador, com proteção contra registro duplicado simultâneo e opção "Desfazer" em até 5 minutos (US 2.1).
 * **RF-12 Modo tablet:** reinício por inatividade (padrão 90 s, configurável entre 30 e 300 s) e reinício 20 s após a conclusão (US 1.7).

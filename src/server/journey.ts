@@ -4,7 +4,7 @@
  */
 import { and, eq, isNull, sql } from "drizzle-orm";
 import { db } from "@/db";
-import { contact, event, journey, spinCode } from "@/db/schema";
+import { businessUnit, contact, event, journey, spinCode } from "@/db/schema";
 import { recommend } from "@/lib/recommendation";
 import type { Registration } from "@/lib/registration";
 import { generateSpinCode } from "@/lib/spin-code";
@@ -18,7 +18,13 @@ export interface VisitorSolution {
   description: string | null;
 }
 
-/** O que o visitante vê após o cadastro (sem unidades — RF-09). */
+export interface VisitorUnit {
+  id: string;
+  name: string;
+  description: string | null;
+}
+
+/** O que o visitante vê após o cadastro. */
 export interface VisitorResult {
   journeyId: string;
   profileName: string;
@@ -27,6 +33,8 @@ export interface VisitorResult {
   isPartner: boolean;
   recommended: VisitorSolution[];
   alsoInterested: VisitorSolution[];
+  /** Unidades do Hub indicadas (das soluções recomendadas). */
+  units: VisitorUnit[];
   partnershipTypes: string[];
   firstName: string;
   code: string;
@@ -41,6 +49,8 @@ interface StoredResult {
   isPartner: boolean;
   recommended: (VisitorSolution & { score: number })[];
   alsoInterested: (VisitorSolution & { score: number })[];
+  /** Ausente em resultados gravados antes desta versão. */
+  units?: VisitorUnit[];
   partnershipTypes: string[];
 }
 
@@ -108,6 +118,7 @@ function toVisitor(
     isPartner: stored.isPartner,
     recommended: stored.isPartner ? [] : stored.recommended.map(strip),
     alsoInterested: stored.isPartner ? [] : stored.alsoInterested.map(strip),
+    units: stored.isPartner ? [] : (stored.units ?? []),
     partnershipTypes: stored.partnershipTypes,
     firstName: firstName(c.name),
     code: sc.code,
@@ -233,6 +244,17 @@ export async function registerJourney(
       description: snap.solutions.find((x) => x.id === s.solution.id)?.description ?? null,
       score: s.score,
     });
+    // Unidades das soluções recomendadas, na ordem de exibição do admin.
+    // Snapshots publicados antes desta versão não trazem as unidades: lê da tabela.
+    const allUnits =
+      snap.units ??
+      (await tx
+        .select({ id: businessUnit.id, name: businessUnit.name, description: businessUnit.description })
+        .from(businessUnit)
+        .orderBy(businessUnit.displayOrder, businessUnit.id));
+    const units = allUnits
+      .filter((u) => rec.unitIds.includes(u.id))
+      .map(({ id, name, description }) => ({ id, name, description }));
     const needName = new Map(snap.needs.map((n) => [n.id, n.name]));
     const stored: StoredResult = {
       profileName: prof.name,
@@ -241,6 +263,7 @@ export async function registerJourney(
       isPartner: prof.isPartner,
       recommended: rec.recommended.map(view),
       alsoInterested: rec.alsoInterested.map(view),
+      units,
       partnershipTypes: prof.isPartner ? uniqueNeeds.map((id) => needName.get(id) ?? id) : [],
     };
 

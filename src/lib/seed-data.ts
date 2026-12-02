@@ -10,7 +10,13 @@ export { carga };
 
 export function cargaToRaw(c: Carga = carga): RawContent {
   return {
-    units: c.unidades.map((u) => ({ id: u.id, name: u.nome, active: true })),
+    units: c.unidades.map((u) => ({
+      id: u.id,
+      name: u.nome,
+      description: u.descricao ?? null,
+      displayOrder: u.ordem,
+      active: true,
+    })),
     profiles: c.perfis.map((p) => ({
       id: p.id,
       name: p.nome,

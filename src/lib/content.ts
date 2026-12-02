@@ -6,7 +6,7 @@
 import type { LinkType, NeedSolutionLink, SolutionRef } from "./recommendation";
 
 export interface RawContent {
-  units: { id: string; name: string; active: boolean }[];
+  units: { id: string; name: string; description?: string | null; displayOrder?: number; active: boolean }[];
   profiles: {
     id: string;
     name: string;
@@ -45,7 +45,7 @@ export interface PublicNeed {
   name: string;
 }
 
-/** Parte do snapshot enviada ao navegador do visitante (sem unidades — RF-09). */
+/** Parte do snapshot enviada ao navegador antes do cadastro (sem unidades). */
 export interface PublicSnapshot {
   profiles: PublicProfile[];
   needs: PublicNeed[];
@@ -53,7 +53,15 @@ export interface PublicSnapshot {
   settings: Record<string, number>;
 }
 
+export interface PublicUnit {
+  id: string;
+  name: string;
+  description: string | null;
+}
+
 export interface ContentSnapshot extends PublicSnapshot {
+  /** Unidades ativas, na ordem de exibição (ausente em versões antigas). */
+  units?: PublicUnit[];
   solutions: (SolutionRef & { description: string | null })[];
   links: NeedSolutionLink[];
 }
@@ -80,6 +88,11 @@ export function buildSnapshot(raw: RawContent): ContentSnapshot {
       isPartner,
     })),
     needs: needs.map(({ id, profileId, name }) => ({ id, profileId, name })),
+    units: raw.units
+      .filter((u) => u.active)
+      .map((u) => ({ ...u, displayOrder: u.displayOrder ?? 0 }))
+      .sort(byOrder)
+      .map((u) => ({ id: u.id, name: u.name, description: u.description ?? null })),
     solutions: activeSolutions.map((s) => ({
       id: s.id,
       name: s.name,
