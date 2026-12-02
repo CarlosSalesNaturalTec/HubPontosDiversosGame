@@ -1,0 +1,2862 @@
+{
+ "unidades": [
+  {
+   "id": "U01",
+   "nome": "Escola de Negócios",
+   "descricao": "Formação, incubação e aceleração",
+   "ordem": 1
+  },
+  {
+   "id": "U02",
+   "nome": "Consultoria e Travessias",
+   "descricao": "Diversidade, inclusão e impacto",
+   "ordem": 2
+  },
+  {
+   "id": "U03",
+   "nome": "Conexões B2B",
+   "descricao": "Mercado, fornecedores e negócios",
+   "ordem": 3
+  },
+  {
+   "id": "U04",
+   "nome": "Marketplace",
+   "descricao": "Produtos, serviços e talentos",
+   "ordem": 4
+  },
+  {
+   "id": "U05",
+   "nome": "Comunicação e Acessibilidade",
+   "descricao": "Soluções criativas e acessíveis",
+   "ordem": 5
+  },
+  {
+   "id": "U06",
+   "nome": "Selo Pontos Diversos",
+   "descricao": "Reconhecimento e qualificação",
+   "ordem": 6
+  }
+ ],
+ "perfis": [
+  {
+   "id": "P01",
+   "nome": "Empreendedor(a) ou dono(a) de negócio",
+   "descricao": "MEI, pequeno negócio, negócio de impacto ou empreendimento em crescimento.",
+   "titulo": "Empreendedor(a) em Travessia",
+   "tituloDescricao": "Você está construindo algo que transforma. O HUB tem caminhos para estruturar, vender e crescer.",
+   "parceiro": false,
+   "ordem": 1,
+   "ativo": true
+  },
+  {
+   "id": "P02",
+   "nome": "Empresa que quer qualificar suas equipes",
+   "descricao": "Empresas que desejam preparar equipes e lideranças para a diversidade e a inclusão.",
+   "titulo": "Líder de Cultura Inclusiva",
+   "tituloDescricao": "Você quer pessoas preparadas e um ambiente onde todos pertencem. Vamos construir isso juntos.",
+   "parceiro": false,
+   "ordem": 2,
+   "ativo": true
+  },
+  {
+   "id": "P03",
+   "nome": "Empresa que quer investir em impacto",
+   "descricao": "Empresas com áreas de ESG, sustentabilidade ou responsabilidade social.",
+   "titulo": "Investidor(a) de Impacto",
+   "tituloDescricao": "Seu investimento pode gerar resultados reais em pessoas e territórios. O HUB conecta e mede.",
+   "parceiro": false,
+   "ordem": 3,
+   "ativo": true
+  },
+  {
+   "id": "P04",
+   "nome": "Empresa que busca fornecedores e soluções",
+   "descricao": "Compradores que querem diversificar e fortalecer sua cadeia de fornecedores.",
+   "titulo": "Conector(a) de Cadeias Diversas",
+   "tituloDescricao": "Cada compra pode abrir portas. O HUB conecta você a fornecedores diversos e qualificados.",
+   "parceiro": false,
+   "ordem": 4,
+   "ativo": true
+  },
+  {
+   "id": "P05",
+   "nome": "Instituto, fundação ou organização social",
+   "descricao": "Organizações que financiam, executam ou apoiam projetos sociais.",
+   "titulo": "Agente de Transformação",
+   "tituloDescricao": "Você move comunidades. O HUB ajuda a desenhar, executar e medir programas de impacto.",
+   "parceiro": false,
+   "ordem": 5,
+   "ativo": true
+  },
+  {
+   "id": "P06",
+   "nome": "Governo ou instituição pública",
+   "descricao": "Secretarias, prefeituras e órgãos de desenvolvimento econômico.",
+   "titulo": "Construtor(a) de Territórios",
+   "tituloDescricao": "Políticas públicas ganham força com parceiros certos. O HUB fortalece a economia local.",
+   "parceiro": false,
+   "ordem": 6,
+   "ativo": true
+  },
+  {
+   "id": "P07",
+   "nome": "Hub, incubadora ou aceleradora",
+   "descricao": "Espaços e organizações que apoiam empreendedores.",
+   "titulo": "Multiplicador(a) de Negócios",
+   "tituloDescricao": "Você acelera quem empreende. O HUB oferece metodologias, conexões e operação de programas.",
+   "parceiro": false,
+   "ordem": 7,
+   "ativo": true
+  },
+  {
+   "id": "P08",
+   "nome": "Universidade ou instituição de ensino",
+   "descricao": "Universidades, escolas técnicas e centros de formação e pesquisa.",
+   "titulo": "Ponte entre Saber e Mercado",
+   "tituloDescricao": "Conhecimento transforma quando chega ao mercado. O HUB aproxima academia e negócios.",
+   "parceiro": false,
+   "ordem": 8,
+   "ativo": true
+  },
+  {
+   "id": "P09",
+   "nome": "Eventos, comunicação ou publicidade",
+   "descricao": "Produtoras, agências e organizadores de feiras e campanhas.",
+   "titulo": "Criador(a) de Experiências",
+   "tituloDescricao": "Experiências marcantes são para todas as pessoas. O HUB torna seus eventos acessíveis e criativos.",
+   "parceiro": false,
+   "ordem": 9,
+   "ativo": true
+  },
+  {
+   "id": "P10",
+   "nome": "Quero ser parceiro(a)",
+   "descricao": "Quer apoiar, patrocinar, cooperar ou desenvolver negócios com o HUB.",
+   "titulo": "Parceiro(a) Estratégico(a)",
+   "tituloDescricao": "Grandes conexões começam assim. Nossa equipe de parcerias entrará em contato com você.",
+   "parceiro": true,
+   "ordem": 10,
+   "ativo": true
+  }
+ ],
+ "necessidades": [
+  {
+   "id": "N01-01",
+   "perfilId": "P01",
+   "nome": "Organizar e estruturar seu negócio",
+   "ordem": 1,
+   "ativo": true
+  },
+  {
+   "id": "N01-02",
+   "perfilId": "P01",
+   "nome": "Aprender a administrar e planejar",
+   "ordem": 2,
+   "ativo": true
+  },
+  {
+   "id": "N01-03",
+   "perfilId": "P01",
+   "nome": "Melhorar produtos e serviços",
+   "ordem": 3,
+   "ativo": true
+  },
+  {
+   "id": "N01-04",
+   "perfilId": "P01",
+   "nome": "Desenvolver identidade e posicionamento comercial",
+   "ordem": 4,
+   "ativo": true
+  },
+  {
+   "id": "N01-05",
+   "perfilId": "P01",
+   "nome": "Ampliar vendas e faturamento",
+   "ordem": 5,
+   "ativo": true
+  },
+  {
+   "id": "N01-06",
+   "perfilId": "P01",
+   "nome": "Encontrar clientes e compradores",
+   "ordem": 6,
+   "ativo": true
+  },
+  {
+   "id": "N01-07",
+   "perfilId": "P01",
+   "nome": "Participar de feiras e rodadas de negócios",
+   "ordem": 7,
+   "ativo": true
+  },
+  {
+   "id": "N01-08",
+   "perfilId": "P01",
+   "nome": "Conseguir investimento e oportunidades",
+   "ordem": 8,
+   "ativo": true
+  },
+  {
+   "id": "N01-09",
+   "perfilId": "P01",
+   "nome": "Investir e desenvolver ESG",
+   "ordem": 9,
+   "ativo": true
+  },
+  {
+   "id": "N01-10",
+   "perfilId": "P01",
+   "nome": "Fortalecer e promover Diversidade, Equidade e Inclusão",
+   "ordem": 10,
+   "ativo": true
+  },
+  {
+   "id": "N01-11",
+   "perfilId": "P01",
+   "nome": "Desenvolver Relatórios de Sustentabilidade",
+   "ordem": 11,
+   "ativo": true
+  },
+  {
+   "id": "N02-01",
+   "perfilId": "P02",
+   "nome": "Qualificar equipes para lidar com diversidade e inclusão",
+   "ordem": 1,
+   "ativo": true
+  },
+  {
+   "id": "N02-02",
+   "perfilId": "P02",
+   "nome": "Preparar lideranças",
+   "ordem": 2,
+   "ativo": true
+  },
+  {
+   "id": "N02-03",
+   "perfilId": "P02",
+   "nome": "Melhorar relações no ambiente de trabalho",
+   "ordem": 3,
+   "ativo": true
+  },
+  {
+   "id": "N02-04",
+   "perfilId": "P02",
+   "nome": "Combater discriminações",
+   "ordem": 4,
+   "ativo": true
+  },
+  {
+   "id": "N02-05",
+   "perfilId": "P02",
+   "nome": "Desenvolver práticas de acessibilidade",
+   "ordem": 5,
+   "ativo": true
+  },
+  {
+   "id": "N02-06",
+   "perfilId": "P02",
+   "nome": "Construir uma cultura organizacional inclusiva",
+   "ordem": 6,
+   "ativo": true
+  },
+  {
+   "id": "N02-07",
+   "perfilId": "P02",
+   "nome": "Desenvolver políticas institucionais",
+   "ordem": 7,
+   "ativo": true
+  },
+  {
+   "id": "N02-08",
+   "perfilId": "P02",
+   "nome": "Realizar campanhas e ações de sensibilização",
+   "ordem": 8,
+   "ativo": true
+  },
+  {
+   "id": "N03-01",
+   "perfilId": "P03",
+   "nome": "Investir em projetos de impacto",
+   "ordem": 1,
+   "ativo": true
+  },
+  {
+   "id": "N03-02",
+   "perfilId": "P03",
+   "nome": "Patrocinar programas de desenvolvimento econômico",
+   "ordem": 2,
+   "ativo": true
+  },
+  {
+   "id": "N03-03",
+   "perfilId": "P03",
+   "nome": "Apoiar empreendimentos de mulheres negras e indígenas",
+   "ordem": 3,
+   "ativo": true
+  },
+  {
+   "id": "N03-04",
+   "perfilId": "P03",
+   "nome": "Fortalecer negócios populares e periféricos",
+   "ordem": 4,
+   "ativo": true
+  },
+  {
+   "id": "N03-05",
+   "perfilId": "P03",
+   "nome": "Desenvolver programas de inclusão produtiva",
+   "ordem": 5,
+   "ativo": true
+  },
+  {
+   "id": "N03-06",
+   "perfilId": "P03",
+   "nome": "Ampliar sua responsabilidade territorial",
+   "ordem": 6,
+   "ativo": true
+  },
+  {
+   "id": "N03-07",
+   "perfilId": "P03",
+   "nome": "Construir parcerias institucionais",
+   "ordem": 7,
+   "ativo": true
+  },
+  {
+   "id": "N03-08",
+   "perfilId": "P03",
+   "nome": "Gerar resultados e visibilidade para seus investimentos",
+   "ordem": 8,
+   "ativo": true
+  },
+  {
+   "id": "N03-09",
+   "perfilId": "P03",
+   "nome": "Associar sua marca a iniciativas de diversidade e inclusão",
+   "ordem": 9,
+   "ativo": true
+  },
+  {
+   "id": "N04-01",
+   "perfilId": "P04",
+   "nome": "Encontrar novos fornecedores",
+   "ordem": 1,
+   "ativo": true
+  },
+  {
+   "id": "N04-02",
+   "perfilId": "P04",
+   "nome": "Contratar empreendedores e pequenos negócios",
+   "ordem": 2,
+   "ativo": true
+  },
+  {
+   "id": "N04-03",
+   "perfilId": "P04",
+   "nome": "Comprar produtos e serviços",
+   "ordem": 3,
+   "ativo": true
+  },
+  {
+   "id": "N04-04",
+   "perfilId": "P04",
+   "nome": "Diversificar sua cadeia de suprimentos",
+   "ordem": 4,
+   "ativo": true
+  },
+  {
+   "id": "N04-05",
+   "perfilId": "P04",
+   "nome": "Encontrar fornecedores locais",
+   "ordem": 5,
+   "ativo": true
+  },
+  {
+   "id": "N04-06",
+   "perfilId": "P04",
+   "nome": "Adquirir brindes e produtos personalizados",
+   "ordem": 6,
+   "ativo": true
+  },
+  {
+   "id": "N04-07",
+   "perfilId": "P04",
+   "nome": "Contratar serviços especializados",
+   "ordem": 7,
+   "ativo": true
+  },
+  {
+   "id": "N04-08",
+   "perfilId": "P04",
+   "nome": "Estabelecer relações comerciais com negócios de impacto",
+   "ordem": 8,
+   "ativo": true
+  },
+  {
+   "id": "N05-01",
+   "perfilId": "P05",
+   "nome": "Desenvolver projetos de impacto",
+   "ordem": 1,
+   "ativo": true
+  },
+  {
+   "id": "N05-02",
+   "perfilId": "P05",
+   "nome": "Fortalecer comunidades e territórios",
+   "ordem": 2,
+   "ativo": true
+  },
+  {
+   "id": "N05-03",
+   "perfilId": "P05",
+   "nome": "Promover inclusão produtiva",
+   "ordem": 3,
+   "ativo": true
+  },
+  {
+   "id": "N05-04",
+   "perfilId": "P05",
+   "nome": "Qualificar empreendedores",
+   "ordem": 4,
+   "ativo": true
+  },
+  {
+   "id": "N05-05",
+   "perfilId": "P05",
+   "nome": "Desenvolver programas de empreendedorismo",
+   "ordem": 5,
+   "ativo": true
+  },
+  {
+   "id": "N05-06",
+   "perfilId": "P05",
+   "nome": "Estruturar negócios sustentáveis",
+   "ordem": 6,
+   "ativo": true
+  },
+  {
+   "id": "N05-07",
+   "perfilId": "P05",
+   "nome": "Fortalecer a autonomia econômica",
+   "ordem": 7,
+   "ativo": true
+  },
+  {
+   "id": "N05-08",
+   "perfilId": "P05",
+   "nome": "Contratar organizações para executar programas",
+   "ordem": 8,
+   "ativo": true
+  },
+  {
+   "id": "N05-09",
+   "perfilId": "P05",
+   "nome": "Monitorar resultados sociais e econômicos",
+   "ordem": 9,
+   "ativo": true
+  },
+  {
+   "id": "N06-01",
+   "perfilId": "P06",
+   "nome": "Desenvolver políticas de inclusão produtiva",
+   "ordem": 1,
+   "ativo": true
+  },
+  {
+   "id": "N06-02",
+   "perfilId": "P06",
+   "nome": "Qualificar empreendedores",
+   "ordem": 2,
+   "ativo": true
+  },
+  {
+   "id": "N06-03",
+   "perfilId": "P06",
+   "nome": "Fortalecer a economia local",
+   "ordem": 3,
+   "ativo": true
+  },
+  {
+   "id": "N06-04",
+   "perfilId": "P06",
+   "nome": "Desenvolver fornecedores territoriais",
+   "ordem": 4,
+   "ativo": true
+  },
+  {
+   "id": "N06-05",
+   "perfilId": "P06",
+   "nome": "Realizar feiras e encontros comerciais",
+   "ordem": 5,
+   "ativo": true
+  },
+  {
+   "id": "N06-06",
+   "perfilId": "P06",
+   "nome": "Apoiar negócios populares",
+   "ordem": 6,
+   "ativo": true
+  },
+  {
+   "id": "N06-07",
+   "perfilId": "P06",
+   "nome": "Desenvolver programas de diversidade",
+   "ordem": 7,
+   "ativo": true
+  },
+  {
+   "id": "N06-08",
+   "perfilId": "P06",
+   "nome": "Mapear oportunidades e atividades econômicas",
+   "ordem": 8,
+   "ativo": true
+  },
+  {
+   "id": "N06-09",
+   "perfilId": "P06",
+   "nome": "Promover desenvolvimento territorial",
+   "ordem": 9,
+   "ativo": true
+  },
+  {
+   "id": "N07-01",
+   "perfilId": "P07",
+   "nome": "Contratar metodologias de desenvolvimento",
+   "ordem": 1,
+   "ativo": true
+  },
+  {
+   "id": "N07-02",
+   "perfilId": "P07",
+   "nome": "Qualificar os negócios acompanhados",
+   "ordem": 2,
+   "ativo": true
+  },
+  {
+   "id": "N07-03",
+   "perfilId": "P07",
+   "nome": "Desenvolver programas de incubação e aceleração",
+   "ordem": 3,
+   "ativo": true
+  },
+  {
+   "id": "N07-04",
+   "perfilId": "P07",
+   "nome": "Contratar formação de empreendedores",
+   "ordem": 4,
+   "ativo": true
+  },
+  {
+   "id": "N07-05",
+   "perfilId": "P07",
+   "nome": "Ampliar conexões comerciais",
+   "ordem": 5,
+   "ativo": true
+  },
+  {
+   "id": "N07-06",
+   "perfilId": "P07",
+   "nome": "Encontrar fornecedores",
+   "ordem": 6,
+   "ativo": true
+  },
+  {
+   "id": "N07-07",
+   "perfilId": "P07",
+   "nome": "Desenvolver programas de diversidade",
+   "ordem": 7,
+   "ativo": true
+  },
+  {
+   "id": "N07-08",
+   "perfilId": "P07",
+   "nome": "Terceirizar a gestão e operação de programas",
+   "ordem": 8,
+   "ativo": true
+  },
+  {
+   "id": "N07-09",
+   "perfilId": "P07",
+   "nome": "Fortalecer sua atuação institucional",
+   "ordem": 9,
+   "ativo": true
+  },
+  {
+   "id": "N08-01",
+   "perfilId": "P08",
+   "nome": "Desenvolver cursos e capacitações",
+   "ordem": 1,
+   "ativo": true
+  },
+  {
+   "id": "N08-02",
+   "perfilId": "P08",
+   "nome": "Contratar formação em diversidade e inclusão",
+   "ordem": 2,
+   "ativo": true
+  },
+  {
+   "id": "N08-03",
+   "perfilId": "P08",
+   "nome": "Desenvolver projetos de extensão",
+   "ordem": 3,
+   "ativo": true
+  },
+  {
+   "id": "N08-04",
+   "perfilId": "P08",
+   "nome": "Qualificar estudantes e profissionais",
+   "ordem": 4,
+   "ativo": true
+  },
+  {
+   "id": "N08-05",
+   "perfilId": "P08",
+   "nome": "Desenvolver metodologias",
+   "ordem": 5,
+   "ativo": true
+  },
+  {
+   "id": "N08-06",
+   "perfilId": "P08",
+   "nome": "Aproximar conhecimento acadêmico e mercado",
+   "ordem": 6,
+   "ativo": true
+  },
+  {
+   "id": "N08-07",
+   "perfilId": "P08",
+   "nome": "Apoiar projetos e empreendimentos",
+   "ordem": 7,
+   "ativo": true
+  },
+  {
+   "id": "N08-08",
+   "perfilId": "P08",
+   "nome": "Desenvolver programas de empreendedorismo",
+   "ordem": 8,
+   "ativo": true
+  },
+  {
+   "id": "N09-01",
+   "perfilId": "P09",
+   "nome": "Tornar eventos acessíveis",
+   "ordem": 1,
+   "ativo": true
+  },
+  {
+   "id": "N09-02",
+   "perfilId": "P09",
+   "nome": "Contratar profissionais de Libras",
+   "ordem": 2,
+   "ativo": true
+  },
+  {
+   "id": "N09-03",
+   "perfilId": "P09",
+   "nome": "Contratar audiodescrição",
+   "ordem": 3,
+   "ativo": true
+  },
+  {
+   "id": "N09-04",
+   "perfilId": "P09",
+   "nome": "Produzir materiais acessíveis",
+   "ordem": 4,
+   "ativo": true
+  },
+  {
+   "id": "N09-05",
+   "perfilId": "P09",
+   "nome": "Desenvolver comunicação inclusiva",
+   "ordem": 5,
+   "ativo": true
+  },
+  {
+   "id": "N09-06",
+   "perfilId": "P09",
+   "nome": "Criar campanhas de diversidade",
+   "ordem": 6,
+   "ativo": true
+  },
+  {
+   "id": "N09-07",
+   "perfilId": "P09",
+   "nome": "Encontrar fornecedores e produtos personalizados",
+   "ordem": 7,
+   "ativo": true
+  },
+  {
+   "id": "N09-08",
+   "perfilId": "P09",
+   "nome": "Desenvolver experiências e ativações criativas",
+   "ordem": 8,
+   "ativo": true
+  },
+  {
+   "id": "N10-01",
+   "perfilId": "P10",
+   "nome": "Estabelecer uma parceria institucional",
+   "ordem": 1,
+   "ativo": true
+  },
+  {
+   "id": "N10-02",
+   "perfilId": "P10",
+   "nome": "Patrocinar programas e projetos",
+   "ordem": 2,
+   "ativo": true
+  },
+  {
+   "id": "N10-03",
+   "perfilId": "P10",
+   "nome": "Fazer parceria comercial",
+   "ordem": 3,
+   "ativo": true
+  },
+  {
+   "id": "N10-04",
+   "perfilId": "P10",
+   "nome": "Integrar a rede de fornecedores",
+   "ordem": 4,
+   "ativo": true
+  },
+  {
+   "id": "N10-05",
+   "perfilId": "P10",
+   "nome": "Cooperação técnica",
+   "ordem": 5,
+   "ativo": true
+  },
+  {
+   "id": "N10-06",
+   "perfilId": "P10",
+   "nome": "Desenvolver negócios em conjunto",
+   "ordem": 6,
+   "ativo": true
+  }
+ ],
+ "solucoes": [
+  {
+   "id": "S001",
+   "nome": "Escola de Negócios Pontos Diversos",
+   "descricao": null,
+   "ordem": 1,
+   "ativo": true
+  },
+  {
+   "id": "S002",
+   "nome": "Formação e trilhas de qualificação empresarial",
+   "descricao": null,
+   "ordem": 2,
+   "ativo": true
+  },
+  {
+   "id": "S003",
+   "nome": "Consultoria para fortalecimento de empreendimentos",
+   "descricao": null,
+   "ordem": 3,
+   "ativo": true
+  },
+  {
+   "id": "S004",
+   "nome": "Pré-incubação, incubação e aceleração",
+   "descricao": null,
+   "ordem": 4,
+   "ativo": true
+  },
+  {
+   "id": "S005",
+   "nome": "Desenvolvimento de identidade comercial",
+   "descricao": null,
+   "ordem": 5,
+   "ativo": true
+  },
+  {
+   "id": "S006",
+   "nome": "Conexões B2B e rodadas de negócios",
+   "descricao": null,
+   "ordem": 6,
+   "ativo": true
+  },
+  {
+   "id": "S007",
+   "nome": "Marketplace e Banco de Soluções",
+   "descricao": null,
+   "ordem": 7,
+   "ativo": true
+  },
+  {
+   "id": "S008",
+   "nome": "Acesso à rede de fornecedores e compradores",
+   "descricao": null,
+   "ordem": 8,
+   "ativo": true
+  },
+  {
+   "id": "S009",
+   "nome": "Projetos de impacto social alinhados ao negócio",
+   "descricao": null,
+   "ordem": 9,
+   "ativo": true
+  },
+  {
+   "id": "S010",
+   "nome": "Projetos de sustentabilidade ambiental alinhados ao negócio",
+   "descricao": null,
+   "ordem": 10,
+   "ativo": true
+  },
+  {
+   "id": "S011",
+   "nome": "Formação de equipes",
+   "descricao": null,
+   "ordem": 11,
+   "ativo": true
+  },
+  {
+   "id": "S012",
+   "nome": "Jornada de Diversidade e Inclusão",
+   "descricao": null,
+   "ordem": 12,
+   "ativo": true
+  },
+  {
+   "id": "S013",
+   "nome": "Formação de lideranças",
+   "descricao": null,
+   "ordem": 13,
+   "ativo": true
+  },
+  {
+   "id": "S014",
+   "nome": "Diagnóstico organizacional",
+   "descricao": null,
+   "ordem": 14,
+   "ativo": true
+  },
+  {
+   "id": "S015",
+   "nome": "Desenvolvimento de políticas e práticas inclusivas",
+   "descricao": null,
+   "ordem": 15,
+   "ativo": true
+  },
+  {
+   "id": "S016",
+   "nome": "Jornada de Acessibilidade",
+   "descricao": null,
+   "ordem": 16,
+   "ativo": true
+  },
+  {
+   "id": "S017",
+   "nome": "Consultoria em comunicação inclusiva",
+   "descricao": null,
+   "ordem": 17,
+   "ativo": true
+  },
+  {
+   "id": "S018",
+   "nome": "Selo Pontos Diversos",
+   "descricao": null,
+   "ordem": 18,
+   "ativo": true
+  },
+  {
+   "id": "S019",
+   "nome": "Jornadas e trilhas formativas",
+   "descricao": null,
+   "ordem": 19,
+   "ativo": true
+  },
+  {
+   "id": "S020",
+   "nome": "Concepção e desenvolvimento de projetos de impacto socioambiental",
+   "descricao": null,
+   "ordem": 20,
+   "ativo": true
+  },
+  {
+   "id": "S021",
+   "nome": "Operação e gestão de programas de impacto",
+   "descricao": null,
+   "ordem": 21,
+   "ativo": true
+  },
+  {
+   "id": "S022",
+   "nome": "Monitoramento e avaliação de resultados",
+   "descricao": null,
+   "ordem": 22,
+   "ativo": true
+  },
+  {
+   "id": "S023",
+   "nome": "Programas patrocinados de formação empresarial",
+   "descricao": null,
+   "ordem": 23,
+   "ativo": true
+  },
+  {
+   "id": "S024",
+   "nome": "Programas de desenvolvimento de negócios de mulheres negras e indígenas",
+   "descricao": null,
+   "ordem": 24,
+   "ativo": true
+  },
+  {
+   "id": "S025",
+   "nome": "Programas de fortalecimento de iniciativas populares",
+   "descricao": null,
+   "ordem": 25,
+   "ativo": true
+  },
+  {
+   "id": "S026",
+   "nome": "Desenvolvimento de fornecedores diversos",
+   "descricao": null,
+   "ordem": 26,
+   "ativo": true
+  },
+  {
+   "id": "S027",
+   "nome": "Articulação de parcerias estratégicas",
+   "descricao": null,
+   "ordem": 27,
+   "ativo": true
+  },
+  {
+   "id": "S028",
+   "nome": "Relatórios de resultados e impacto",
+   "descricao": null,
+   "ordem": 28,
+   "ativo": true
+  },
+  {
+   "id": "S029",
+   "nome": "Banco de fornecedores",
+   "descricao": null,
+   "ordem": 29,
+   "ativo": true
+  },
+  {
+   "id": "S030",
+   "nome": "Mapeamento de fornecedores diversos",
+   "descricao": null,
+   "ordem": 30,
+   "ativo": true
+  },
+  {
+   "id": "S031",
+   "nome": "Conexão entre compradores e fornecedores",
+   "descricao": null,
+   "ordem": 31,
+   "ativo": true
+  },
+  {
+   "id": "S032",
+   "nome": "Desenvolvimento de oportunidades de contratação",
+   "descricao": null,
+   "ordem": 32,
+   "ativo": true
+  },
+  {
+   "id": "S033",
+   "nome": "Rodadas de negócios B2B",
+   "descricao": null,
+   "ordem": 33,
+   "ativo": true
+  },
+  {
+   "id": "S034",
+   "nome": "Marketplace",
+   "descricao": null,
+   "ordem": 34,
+   "ativo": true
+  },
+  {
+   "id": "S035",
+   "nome": "Catálogo de produtos e serviços",
+   "descricao": null,
+   "ordem": 35,
+   "ativo": true
+  },
+  {
+   "id": "S036",
+   "nome": "Intermediação comercial",
+   "descricao": null,
+   "ordem": 36,
+   "ativo": true
+  },
+  {
+   "id": "S037",
+   "nome": "Programas de compras inclusivas",
+   "descricao": null,
+   "ordem": 37,
+   "ativo": true
+  },
+  {
+   "id": "S038",
+   "nome": "Curadoria de produtos e serviços",
+   "descricao": null,
+   "ordem": 38,
+   "ativo": true
+  },
+  {
+   "id": "S039",
+   "nome": "Concepção e desenvolvimento de projetos",
+   "descricao": null,
+   "ordem": 39,
+   "ativo": true
+  },
+  {
+   "id": "S040",
+   "nome": "Monitoramento de resultados e impacto",
+   "descricao": null,
+   "ordem": 40,
+   "ativo": true
+  },
+  {
+   "id": "S041",
+   "nome": "Programas de desenvolvimento territorial",
+   "descricao": null,
+   "ordem": 41,
+   "ativo": true
+  },
+  {
+   "id": "S042",
+   "nome": "Programas de incubação e aceleração",
+   "descricao": null,
+   "ordem": 42,
+   "ativo": true
+  },
+  {
+   "id": "S043",
+   "nome": "Mapeamento de oportunidades comerciais",
+   "descricao": null,
+   "ordem": 43,
+   "ativo": true
+  },
+  {
+   "id": "S044",
+   "nome": "Formação de empreendedores",
+   "descricao": null,
+   "ordem": 44,
+   "ativo": true
+  },
+  {
+   "id": "S045",
+   "nome": "Gestão e operação de programas",
+   "descricao": null,
+   "ordem": 45,
+   "ativo": true
+  },
+  {
+   "id": "S046",
+   "nome": "Consultoria em sustentabilidade financeira",
+   "descricao": null,
+   "ordem": 46,
+   "ativo": true
+  },
+  {
+   "id": "S047",
+   "nome": "Articulação de parcerias",
+   "descricao": null,
+   "ordem": 47,
+   "ativo": true
+  },
+  {
+   "id": "S048",
+   "nome": "Consultoria em desenvolvimento territorial",
+   "descricao": null,
+   "ordem": 48,
+   "ativo": true
+  },
+  {
+   "id": "S049",
+   "nome": "Gestão e operação de programas públicos",
+   "descricao": null,
+   "ordem": 49,
+   "ativo": true
+  },
+  {
+   "id": "S050",
+   "nome": "Programas de formação empresarial",
+   "descricao": null,
+   "ordem": 50,
+   "ativo": true
+  },
+  {
+   "id": "S051",
+   "nome": "Mapeamento e desenvolvimento de fornecedores locais",
+   "descricao": null,
+   "ordem": 51,
+   "ativo": true
+  },
+  {
+   "id": "S052",
+   "nome": "Feiras e rodadas de negócios",
+   "descricao": null,
+   "ordem": 52,
+   "ativo": true
+  },
+  {
+   "id": "S053",
+   "nome": "Incubação e aceleração",
+   "descricao": null,
+   "ordem": 53,
+   "ativo": true
+  },
+  {
+   "id": "S054",
+   "nome": "Diagnósticos de impacto socioambiental",
+   "descricao": null,
+   "ordem": 54,
+   "ativo": true
+  },
+  {
+   "id": "S055",
+   "nome": "Licenciamento de metodologias",
+   "descricao": null,
+   "ordem": 55,
+   "ativo": true
+  },
+  {
+   "id": "S056",
+   "nome": "Metodologia Travessias",
+   "descricao": null,
+   "ordem": 56,
+   "ativo": true
+  },
+  {
+   "id": "S057",
+   "nome": "Metodologia de incubação e aceleração",
+   "descricao": null,
+   "ordem": 57,
+   "ativo": true
+  },
+  {
+   "id": "S058",
+   "nome": "Desenvolvimento comercial de empreendimentos",
+   "descricao": null,
+   "ordem": 58,
+   "ativo": true
+  },
+  {
+   "id": "S059",
+   "nome": "Rodadas de negócios",
+   "descricao": null,
+   "ordem": 59,
+   "ativo": true
+  },
+  {
+   "id": "S060",
+   "nome": "Gestão de comunidades empresariais",
+   "descricao": null,
+   "ordem": 60,
+   "ativo": true
+  },
+  {
+   "id": "S061",
+   "nome": "Banco de talentos e fornecedores diversos",
+   "descricao": null,
+   "ordem": 61,
+   "ativo": true
+  },
+  {
+   "id": "S062",
+   "nome": "Programas de diversidade e inclusão",
+   "descricao": null,
+   "ordem": 62,
+   "ativo": true
+  },
+  {
+   "id": "S063",
+   "nome": "Operação de programas",
+   "descricao": null,
+   "ordem": 63,
+   "ativo": true
+  },
+  {
+   "id": "S064",
+   "nome": "Cursos de empreendedorismo",
+   "descricao": null,
+   "ordem": 64,
+   "ativo": true
+  },
+  {
+   "id": "S065",
+   "nome": "Trilhas formativas",
+   "descricao": null,
+   "ordem": 65,
+   "ativo": true
+  },
+  {
+   "id": "S066",
+   "nome": "Formação em diversidade e inclusão",
+   "descricao": null,
+   "ordem": 66,
+   "ativo": true
+  },
+  {
+   "id": "S067",
+   "nome": "Programas de extensão",
+   "descricao": null,
+   "ordem": 67,
+   "ativo": true
+  },
+  {
+   "id": "S068",
+   "nome": "Incubação de projetos e empreendimentos",
+   "descricao": null,
+   "ordem": 68,
+   "ativo": true
+  },
+  {
+   "id": "S069",
+   "nome": "Desenvolvimento de metodologias",
+   "descricao": null,
+   "ordem": 69,
+   "ativo": true
+  },
+  {
+   "id": "S070",
+   "nome": "Conexões entre conhecimento acadêmico e mercado",
+   "descricao": null,
+   "ordem": 70,
+   "ativo": true
+  },
+  {
+   "id": "S071",
+   "nome": "Acessibilidade comunicacional",
+   "descricao": null,
+   "ordem": 71,
+   "ativo": true
+  },
+  {
+   "id": "S072",
+   "nome": "Tradução e interpretação em Libras",
+   "descricao": null,
+   "ordem": 72,
+   "ativo": true
+  },
+  {
+   "id": "S073",
+   "nome": "Audiodescrição",
+   "descricao": null,
+   "ordem": 73,
+   "ativo": true
+  },
+  {
+   "id": "S074",
+   "nome": "Curadoria de profissionais",
+   "descricao": null,
+   "ordem": 74,
+   "ativo": true
+  },
+  {
+   "id": "S075",
+   "nome": "Produção de materiais acessíveis",
+   "descricao": null,
+   "ordem": 75,
+   "ativo": true
+  },
+  {
+   "id": "S076",
+   "nome": "Soluções criativas para campanhas e eventos corporativos",
+   "descricao": null,
+   "ordem": 76,
+   "ativo": true
+  },
+  {
+   "id": "S077",
+   "nome": "Curadoria de brindes e produtos personalizados",
+   "descricao": null,
+   "ordem": 77,
+   "ativo": true
+  },
+  {
+   "id": "S078",
+   "nome": "Parcerias institucionais (contato da equipe de parcerias)",
+   "descricao": null,
+   "ordem": 78,
+   "ativo": true
+  },
+  {
+   "id": "S079",
+   "nome": "Patrocínio de programas e projetos (contato da equipe de parcerias)",
+   "descricao": null,
+   "ordem": 79,
+   "ativo": true
+  },
+  {
+   "id": "S080",
+   "nome": "Parcerias comerciais (contato da equipe de parcerias)",
+   "descricao": null,
+   "ordem": 80,
+   "ativo": true
+  },
+  {
+   "id": "S081",
+   "nome": "Integração à rede de fornecedores",
+   "descricao": null,
+   "ordem": 81,
+   "ativo": true
+  },
+  {
+   "id": "S082",
+   "nome": "Cooperação técnica (contato da equipe de parcerias)",
+   "descricao": null,
+   "ordem": 82,
+   "ativo": true
+  },
+  {
+   "id": "S083",
+   "nome": "Desenvolvimento de negócios conjuntos (contato da equipe de parcerias)",
+   "descricao": null,
+   "ordem": 83,
+   "ativo": true
+  }
+ ],
+ "solucaoUnidade": [
+  {
+   "solucaoId": "S001",
+   "unidadeId": "U01"
+  },
+  {
+   "solucaoId": "S002",
+   "unidadeId": "U01"
+  },
+  {
+   "solucaoId": "S003",
+   "unidadeId": "U02"
+  },
+  {
+   "solucaoId": "S004",
+   "unidadeId": "U01"
+  },
+  {
+   "solucaoId": "S005",
+   "unidadeId": "U03"
+  },
+  {
+   "solucaoId": "S006",
+   "unidadeId": "U03"
+  },
+  {
+   "solucaoId": "S007",
+   "unidadeId": "U04"
+  },
+  {
+   "solucaoId": "S008",
+   "unidadeId": "U03"
+  },
+  {
+   "solucaoId": "S009",
+   "unidadeId": "U02"
+  },
+  {
+   "solucaoId": "S010",
+   "unidadeId": "U02"
+  },
+  {
+   "solucaoId": "S011",
+   "unidadeId": "U01"
+  },
+  {
+   "solucaoId": "S012",
+   "unidadeId": "U02"
+  },
+  {
+   "solucaoId": "S013",
+   "unidadeId": "U01"
+  },
+  {
+   "solucaoId": "S014",
+   "unidadeId": "U02"
+  },
+  {
+   "solucaoId": "S015",
+   "unidadeId": "U02"
+  },
+  {
+   "solucaoId": "S016",
+   "unidadeId": "U02"
+  },
+  {
+   "solucaoId": "S017",
+   "unidadeId": "U05"
+  },
+  {
+   "solucaoId": "S018",
+   "unidadeId": "U06"
+  },
+  {
+   "solucaoId": "S019",
+   "unidadeId": "U01"
+  },
+  {
+   "solucaoId": "S020",
+   "unidadeId": "U02"
+  },
+  {
+   "solucaoId": "S021",
+   "unidadeId": "U02"
+  },
+  {
+   "solucaoId": "S022",
+   "unidadeId": "U02"
+  },
+  {
+   "solucaoId": "S023",
+   "unidadeId": "U01"
+  },
+  {
+   "solucaoId": "S024",
+   "unidadeId": "U01"
+  },
+  {
+   "solucaoId": "S025",
+   "unidadeId": "U01"
+  },
+  {
+   "solucaoId": "S026",
+   "unidadeId": "U03"
+  },
+  {
+   "solucaoId": "S027",
+   "unidadeId": "U03"
+  },
+  {
+   "solucaoId": "S028",
+   "unidadeId": "U02"
+  },
+  {
+   "solucaoId": "S029",
+   "unidadeId": "U03"
+  },
+  {
+   "solucaoId": "S030",
+   "unidadeId": "U03"
+  },
+  {
+   "solucaoId": "S031",
+   "unidadeId": "U03"
+  },
+  {
+   "solucaoId": "S032",
+   "unidadeId": "U03"
+  },
+  {
+   "solucaoId": "S033",
+   "unidadeId": "U03"
+  },
+  {
+   "solucaoId": "S034",
+   "unidadeId": "U04"
+  },
+  {
+   "solucaoId": "S035",
+   "unidadeId": "U04"
+  },
+  {
+   "solucaoId": "S036",
+   "unidadeId": "U03"
+  },
+  {
+   "solucaoId": "S037",
+   "unidadeId": "U03"
+  },
+  {
+   "solucaoId": "S038",
+   "unidadeId": "U04"
+  },
+  {
+   "solucaoId": "S039",
+   "unidadeId": "U02"
+  },
+  {
+   "solucaoId": "S040",
+   "unidadeId": "U02"
+  },
+  {
+   "solucaoId": "S041",
+   "unidadeId": "U02"
+  },
+  {
+   "solucaoId": "S042",
+   "unidadeId": "U01"
+  },
+  {
+   "solucaoId": "S043",
+   "unidadeId": "U03"
+  },
+  {
+   "solucaoId": "S044",
+   "unidadeId": "U01"
+  },
+  {
+   "solucaoId": "S045",
+   "unidadeId": "U02"
+  },
+  {
+   "solucaoId": "S046",
+   "unidadeId": "U02"
+  },
+  {
+   "solucaoId": "S047",
+   "unidadeId": "U03"
+  },
+  {
+   "solucaoId": "S048",
+   "unidadeId": "U02"
+  },
+  {
+   "solucaoId": "S049",
+   "unidadeId": "U02"
+  },
+  {
+   "solucaoId": "S050",
+   "unidadeId": "U01"
+  },
+  {
+   "solucaoId": "S051",
+   "unidadeId": "U03"
+  },
+  {
+   "solucaoId": "S052",
+   "unidadeId": "U03"
+  },
+  {
+   "solucaoId": "S053",
+   "unidadeId": "U01"
+  },
+  {
+   "solucaoId": "S054",
+   "unidadeId": "U02"
+  },
+  {
+   "solucaoId": "S055",
+   "unidadeId": "U01"
+  },
+  {
+   "solucaoId": "S056",
+   "unidadeId": "U02"
+  },
+  {
+   "solucaoId": "S057",
+   "unidadeId": "U01"
+  },
+  {
+   "solucaoId": "S058",
+   "unidadeId": "U03"
+  },
+  {
+   "solucaoId": "S059",
+   "unidadeId": "U03"
+  },
+  {
+   "solucaoId": "S060",
+   "unidadeId": "U03"
+  },
+  {
+   "solucaoId": "S061",
+   "unidadeId": "U03"
+  },
+  {
+   "solucaoId": "S062",
+   "unidadeId": "U02"
+  },
+  {
+   "solucaoId": "S063",
+   "unidadeId": "U02"
+  },
+  {
+   "solucaoId": "S064",
+   "unidadeId": "U01"
+  },
+  {
+   "solucaoId": "S065",
+   "unidadeId": "U01"
+  },
+  {
+   "solucaoId": "S066",
+   "unidadeId": "U02"
+  },
+  {
+   "solucaoId": "S067",
+   "unidadeId": "U01"
+  },
+  {
+   "solucaoId": "S068",
+   "unidadeId": "U01"
+  },
+  {
+   "solucaoId": "S069",
+   "unidadeId": "U02"
+  },
+  {
+   "solucaoId": "S070",
+   "unidadeId": "U01"
+  },
+  {
+   "solucaoId": "S071",
+   "unidadeId": "U05"
+  },
+  {
+   "solucaoId": "S072",
+   "unidadeId": "U05"
+  },
+  {
+   "solucaoId": "S073",
+   "unidadeId": "U05"
+  },
+  {
+   "solucaoId": "S074",
+   "unidadeId": "U04"
+  },
+  {
+   "solucaoId": "S075",
+   "unidadeId": "U05"
+  },
+  {
+   "solucaoId": "S076",
+   "unidadeId": "U05"
+  },
+  {
+   "solucaoId": "S077",
+   "unidadeId": "U04"
+  },
+  {
+   "solucaoId": "S078",
+   "unidadeId": "U02"
+  },
+  {
+   "solucaoId": "S079",
+   "unidadeId": "U01"
+  },
+  {
+   "solucaoId": "S080",
+   "unidadeId": "U03"
+  },
+  {
+   "solucaoId": "S081",
+   "unidadeId": "U03"
+  },
+  {
+   "solucaoId": "S082",
+   "unidadeId": "U02"
+  },
+  {
+   "solucaoId": "S083",
+   "unidadeId": "U03"
+  }
+ ],
+ "ligacoes": [
+  {
+   "necessidadeId": "N01-01",
+   "solucaoId": "S001",
+   "tipo": "principal"
+  },
+  {
+   "necessidadeId": "N01-01",
+   "solucaoId": "S002",
+   "tipo": "principal"
+  },
+  {
+   "necessidadeId": "N01-01",
+   "solucaoId": "S003",
+   "tipo": "complementar"
+  },
+  {
+   "necessidadeId": "N01-02",
+   "solucaoId": "S001",
+   "tipo": "principal"
+  },
+  {
+   "necessidadeId": "N01-02",
+   "solucaoId": "S002",
+   "tipo": "principal"
+  },
+  {
+   "necessidadeId": "N01-02",
+   "solucaoId": "S004",
+   "tipo": "complementar"
+  },
+  {
+   "necessidadeId": "N01-03",
+   "solucaoId": "S003",
+   "tipo": "principal"
+  },
+  {
+   "necessidadeId": "N01-03",
+   "solucaoId": "S002",
+   "tipo": "principal"
+  },
+  {
+   "necessidadeId": "N01-03",
+   "solucaoId": "S004",
+   "tipo": "complementar"
+  },
+  {
+   "necessidadeId": "N01-04",
+   "solucaoId": "S005",
+   "tipo": "principal"
+  },
+  {
+   "necessidadeId": "N01-04",
+   "solucaoId": "S003",
+   "tipo": "complementar"
+  },
+  {
+   "necessidadeId": "N01-05",
+   "solucaoId": "S006",
+   "tipo": "principal"
+  },
+  {
+   "necessidadeId": "N01-05",
+   "solucaoId": "S007",
+   "tipo": "principal"
+  },
+  {
+   "necessidadeId": "N01-05",
+   "solucaoId": "S005",
+   "tipo": "complementar"
+  },
+  {
+   "necessidadeId": "N01-06",
+   "solucaoId": "S006",
+   "tipo": "principal"
+  },
+  {
+   "necessidadeId": "N01-06",
+   "solucaoId": "S008",
+   "tipo": "principal"
+  },
+  {
+   "necessidadeId": "N01-06",
+   "solucaoId": "S007",
+   "tipo": "complementar"
+  },
+  {
+   "necessidadeId": "N01-07",
+   "solucaoId": "S006",
+   "tipo": "principal"
+  },
+  {
+   "necessidadeId": "N01-07",
+   "solucaoId": "S008",
+   "tipo": "complementar"
+  },
+  {
+   "necessidadeId": "N01-08",
+   "solucaoId": "S004",
+   "tipo": "principal"
+  },
+  {
+   "necessidadeId": "N01-08",
+   "solucaoId": "S006",
+   "tipo": "complementar"
+  },
+  {
+   "necessidadeId": "N01-09",
+   "solucaoId": "S009",
+   "tipo": "principal"
+  },
+  {
+   "necessidadeId": "N01-09",
+   "solucaoId": "S010",
+   "tipo": "principal"
+  },
+  {
+   "necessidadeId": "N01-10",
+   "solucaoId": "S009",
+   "tipo": "principal"
+  },
+  {
+   "necessidadeId": "N01-10",
+   "solucaoId": "S002",
+   "tipo": "complementar"
+  },
+  {
+   "necessidadeId": "N01-11",
+   "solucaoId": "S010",
+   "tipo": "principal"
+  },
+  {
+   "necessidadeId": "N01-11",
+   "solucaoId": "S009",
+   "tipo": "complementar"
+  },
+  {
+   "necessidadeId": "N02-01",
+   "solucaoId": "S011",
+   "tipo": "principal"
+  },
+  {
+   "necessidadeId": "N02-01",
+   "solucaoId": "S012",
+   "tipo": "principal"
+  },
+  {
+   "necessidadeId": "N02-01",
+   "solucaoId": "S013",
+   "tipo": "complementar"
+  },
+  {
+   "necessidadeId": "N02-01",
+   "solucaoId": "S014",
+   "tipo": "complementar"
+  },
+  {
+   "necessidadeId": "N02-02",
+   "solucaoId": "S013",
+   "tipo": "principal"
+  },
+  {
+   "necessidadeId": "N02-02",
+   "solucaoId": "S012",
+   "tipo": "complementar"
+  },
+  {
+   "necessidadeId": "N02-03",
+   "solucaoId": "S012",
+   "tipo": "principal"
+  },
+  {
+   "necessidadeId": "N02-03",
+   "solucaoId": "S014",
+   "tipo": "principal"
+  },
+  {
+   "necessidadeId": "N02-03",
+   "solucaoId": "S011",
+   "tipo": "complementar"
+  },
+  {
+   "necessidadeId": "N02-04",
+   "solucaoId": "S015",
+   "tipo": "principal"
+  },
+  {
+   "necessidadeId": "N02-04",
+   "solucaoId": "S012",
+   "tipo": "principal"
+  },
+  {
+   "necessidadeId": "N02-04",
+   "solucaoId": "S011",
+   "tipo": "complementar"
+  },
+  {
+   "necessidadeId": "N02-05",
+   "solucaoId": "S016",
+   "tipo": "principal"
+  },
+  {
+   "necessidadeId": "N02-05",
+   "solucaoId": "S017",
+   "tipo": "complementar"
+  },
+  {
+   "necessidadeId": "N02-06",
+   "solucaoId": "S014",
+   "tipo": "principal"
+  },
+  {
+   "necessidadeId": "N02-06",
+   "solucaoId": "S012",
+   "tipo": "principal"
+  },
+  {
+   "necessidadeId": "N02-06",
+   "solucaoId": "S018",
+   "tipo": "complementar"
+  },
+  {
+   "necessidadeId": "N02-07",
+   "solucaoId": "S015",
+   "tipo": "principal"
+  },
+  {
+   "necessidadeId": "N02-07",
+   "solucaoId": "S014",
+   "tipo": "complementar"
+  },
+  {
+   "necessidadeId": "N02-07",
+   "solucaoId": "S018",
+   "tipo": "complementar"
+  },
+  {
+   "necessidadeId": "N02-08",
+   "solucaoId": "S017",
+   "tipo": "principal"
+  },
+  {
+   "necessidadeId": "N02-08",
+   "solucaoId": "S019",
+   "tipo": "complementar"
+  },
+  {
+   "necessidadeId": "N03-01",
+   "solucaoId": "S020",
+   "tipo": "principal"
+  },
+  {
+   "necessidadeId": "N03-01",
+   "solucaoId": "S021",
+   "tipo": "complementar"
+  },
+  {
+   "necessidadeId": "N03-01",
+   "solucaoId": "S022",
+   "tipo": "complementar"
+  },
+  {
+   "necessidadeId": "N03-02",
+   "solucaoId": "S023",
+   "tipo": "principal"
+  },
+  {
+   "necessidadeId": "N03-02",
+   "solucaoId": "S004",
+   "tipo": "principal"
+  },
+  {
+   "necessidadeId": "N03-02",
+   "solucaoId": "S021",
+   "tipo": "complementar"
+  },
+  {
+   "necessidadeId": "N03-03",
+   "solucaoId": "S024",
+   "tipo": "principal"
+  },
+  {
+   "necessidadeId": "N03-03",
+   "solucaoId": "S004",
+   "tipo": "complementar"
+  },
+  {
+   "necessidadeId": "N03-04",
+   "solucaoId": "S025",
+   "tipo": "principal"
+  },
+  {
+   "necessidadeId": "N03-04",
+   "solucaoId": "S023",
+   "tipo": "complementar"
+  },
+  {
+   "necessidadeId": "N03-05",
+   "solucaoId": "S023",
+   "tipo": "principal"
+  },
+  {
+   "necessidadeId": "N03-05",
+   "solucaoId": "S026",
+   "tipo": "principal"
+  },
+  {
+   "necessidadeId": "N03-05",
+   "solucaoId": "S004",
+   "tipo": "complementar"
+  },
+  {
+   "necessidadeId": "N03-06",
+   "solucaoId": "S025",
+   "tipo": "principal"
+  },
+  {
+   "necessidadeId": "N03-06",
+   "solucaoId": "S020",
+   "tipo": "principal"
+  },
+  {
+   "necessidadeId": "N03-06",
+   "solucaoId": "S027",
+   "tipo": "complementar"
+  },
+  {
+   "necessidadeId": "N03-07",
+   "solucaoId": "S027",
+   "tipo": "principal"
+  },
+  {
+   "necessidadeId": "N03-08",
+   "solucaoId": "S022",
+   "tipo": "principal"
+  },
+  {
+   "necessidadeId": "N03-08",
+   "solucaoId": "S028",
+   "tipo": "principal"
+  },
+  {
+   "necessidadeId": "N03-09",
+   "solucaoId": "S020",
+   "tipo": "principal"
+  },
+  {
+   "necessidadeId": "N03-09",
+   "solucaoId": "S024",
+   "tipo": "principal"
+  },
+  {
+   "necessidadeId": "N03-09",
+   "solucaoId": "S028",
+   "tipo": "complementar"
+  },
+  {
+   "necessidadeId": "N04-01",
+   "solucaoId": "S029",
+   "tipo": "principal"
+  },
+  {
+   "necessidadeId": "N04-01",
+   "solucaoId": "S030",
+   "tipo": "principal"
+  },
+  {
+   "necessidadeId": "N04-01",
+   "solucaoId": "S031",
+   "tipo": "complementar"
+  },
+  {
+   "necessidadeId": "N04-02",
+   "solucaoId": "S031",
+   "tipo": "principal"
+  },
+  {
+   "necessidadeId": "N04-02",
+   "solucaoId": "S032",
+   "tipo": "principal"
+  },
+  {
+   "necessidadeId": "N04-02",
+   "solucaoId": "S033",
+   "tipo": "complementar"
+  },
+  {
+   "necessidadeId": "N04-03",
+   "solucaoId": "S034",
+   "tipo": "principal"
+  },
+  {
+   "necessidadeId": "N04-03",
+   "solucaoId": "S035",
+   "tipo": "principal"
+  },
+  {
+   "necessidadeId": "N04-03",
+   "solucaoId": "S036",
+   "tipo": "complementar"
+  },
+  {
+   "necessidadeId": "N04-04",
+   "solucaoId": "S037",
+   "tipo": "principal"
+  },
+  {
+   "necessidadeId": "N04-04",
+   "solucaoId": "S030",
+   "tipo": "principal"
+  },
+  {
+   "necessidadeId": "N04-04",
+   "solucaoId": "S029",
+   "tipo": "complementar"
+  },
+  {
+   "necessidadeId": "N04-05",
+   "solucaoId": "S030",
+   "tipo": "principal"
+  },
+  {
+   "necessidadeId": "N04-05",
+   "solucaoId": "S029",
+   "tipo": "principal"
+  },
+  {
+   "necessidadeId": "N04-05",
+   "solucaoId": "S033",
+   "tipo": "complementar"
+  },
+  {
+   "necessidadeId": "N04-06",
+   "solucaoId": "S038",
+   "tipo": "principal"
+  },
+  {
+   "necessidadeId": "N04-06",
+   "solucaoId": "S035",
+   "tipo": "principal"
+  },
+  {
+   "necessidadeId": "N04-06",
+   "solucaoId": "S034",
+   "tipo": "complementar"
+  },
+  {
+   "necessidadeId": "N04-07",
+   "solucaoId": "S029",
+   "tipo": "principal"
+  },
+  {
+   "necessidadeId": "N04-07",
+   "solucaoId": "S036",
+   "tipo": "principal"
+  },
+  {
+   "necessidadeId": "N04-07",
+   "solucaoId": "S038",
+   "tipo": "complementar"
+  },
+  {
+   "necessidadeId": "N04-08",
+   "solucaoId": "S033",
+   "tipo": "principal"
+  },
+  {
+   "necessidadeId": "N04-08",
+   "solucaoId": "S037",
+   "tipo": "principal"
+  },
+  {
+   "necessidadeId": "N04-08",
+   "solucaoId": "S031",
+   "tipo": "complementar"
+  },
+  {
+   "necessidadeId": "N05-01",
+   "solucaoId": "S039",
+   "tipo": "principal"
+  },
+  {
+   "necessidadeId": "N05-01",
+   "solucaoId": "S040",
+   "tipo": "complementar"
+  },
+  {
+   "necessidadeId": "N05-02",
+   "solucaoId": "S041",
+   "tipo": "principal"
+  },
+  {
+   "necessidadeId": "N05-02",
+   "solucaoId": "S039",
+   "tipo": "complementar"
+  },
+  {
+   "necessidadeId": "N05-03",
+   "solucaoId": "S042",
+   "tipo": "principal"
+  },
+  {
+   "necessidadeId": "N05-03",
+   "solucaoId": "S043",
+   "tipo": "principal"
+  },
+  {
+   "necessidadeId": "N05-03",
+   "solucaoId": "S044",
+   "tipo": "complementar"
+  },
+  {
+   "necessidadeId": "N05-04",
+   "solucaoId": "S044",
+   "tipo": "principal"
+  },
+  {
+   "necessidadeId": "N05-04",
+   "solucaoId": "S042",
+   "tipo": "complementar"
+  },
+  {
+   "necessidadeId": "N05-05",
+   "solucaoId": "S042",
+   "tipo": "principal"
+  },
+  {
+   "necessidadeId": "N05-05",
+   "solucaoId": "S044",
+   "tipo": "principal"
+  },
+  {
+   "necessidadeId": "N05-05",
+   "solucaoId": "S045",
+   "tipo": "complementar"
+  },
+  {
+   "necessidadeId": "N05-06",
+   "solucaoId": "S046",
+   "tipo": "principal"
+  },
+  {
+   "necessidadeId": "N05-06",
+   "solucaoId": "S042",
+   "tipo": "complementar"
+  },
+  {
+   "necessidadeId": "N05-07",
+   "solucaoId": "S043",
+   "tipo": "principal"
+  },
+  {
+   "necessidadeId": "N05-07",
+   "solucaoId": "S046",
+   "tipo": "principal"
+  },
+  {
+   "necessidadeId": "N05-07",
+   "solucaoId": "S044",
+   "tipo": "complementar"
+  },
+  {
+   "necessidadeId": "N05-08",
+   "solucaoId": "S045",
+   "tipo": "principal"
+  },
+  {
+   "necessidadeId": "N05-08",
+   "solucaoId": "S047",
+   "tipo": "complementar"
+  },
+  {
+   "necessidadeId": "N05-09",
+   "solucaoId": "S040",
+   "tipo": "principal"
+  },
+  {
+   "necessidadeId": "N06-01",
+   "solucaoId": "S048",
+   "tipo": "principal"
+  },
+  {
+   "necessidadeId": "N06-01",
+   "solucaoId": "S049",
+   "tipo": "principal"
+  },
+  {
+   "necessidadeId": "N06-01",
+   "solucaoId": "S050",
+   "tipo": "complementar"
+  },
+  {
+   "necessidadeId": "N06-02",
+   "solucaoId": "S001",
+   "tipo": "principal"
+  },
+  {
+   "necessidadeId": "N06-02",
+   "solucaoId": "S050",
+   "tipo": "principal"
+  },
+  {
+   "necessidadeId": "N06-03",
+   "solucaoId": "S051",
+   "tipo": "principal"
+  },
+  {
+   "necessidadeId": "N06-03",
+   "solucaoId": "S052",
+   "tipo": "principal"
+  },
+  {
+   "necessidadeId": "N06-03",
+   "solucaoId": "S053",
+   "tipo": "complementar"
+  },
+  {
+   "necessidadeId": "N06-04",
+   "solucaoId": "S051",
+   "tipo": "principal"
+  },
+  {
+   "necessidadeId": "N06-04",
+   "solucaoId": "S052",
+   "tipo": "complementar"
+  },
+  {
+   "necessidadeId": "N06-05",
+   "solucaoId": "S052",
+   "tipo": "principal"
+  },
+  {
+   "necessidadeId": "N06-06",
+   "solucaoId": "S050",
+   "tipo": "principal"
+  },
+  {
+   "necessidadeId": "N06-06",
+   "solucaoId": "S053",
+   "tipo": "principal"
+  },
+  {
+   "necessidadeId": "N06-06",
+   "solucaoId": "S001",
+   "tipo": "complementar"
+  },
+  {
+   "necessidadeId": "N06-07",
+   "solucaoId": "S049",
+   "tipo": "principal"
+  },
+  {
+   "necessidadeId": "N06-07",
+   "solucaoId": "S054",
+   "tipo": "complementar"
+  },
+  {
+   "necessidadeId": "N06-08",
+   "solucaoId": "S054",
+   "tipo": "principal"
+  },
+  {
+   "necessidadeId": "N06-08",
+   "solucaoId": "S051",
+   "tipo": "principal"
+  },
+  {
+   "necessidadeId": "N06-09",
+   "solucaoId": "S048",
+   "tipo": "principal"
+  },
+  {
+   "necessidadeId": "N06-09",
+   "solucaoId": "S054",
+   "tipo": "complementar"
+  },
+  {
+   "necessidadeId": "N07-01",
+   "solucaoId": "S055",
+   "tipo": "principal"
+  },
+  {
+   "necessidadeId": "N07-01",
+   "solucaoId": "S056",
+   "tipo": "principal"
+  },
+  {
+   "necessidadeId": "N07-01",
+   "solucaoId": "S057",
+   "tipo": "complementar"
+  },
+  {
+   "necessidadeId": "N07-02",
+   "solucaoId": "S001",
+   "tipo": "principal"
+  },
+  {
+   "necessidadeId": "N07-02",
+   "solucaoId": "S058",
+   "tipo": "principal"
+  },
+  {
+   "necessidadeId": "N07-03",
+   "solucaoId": "S057",
+   "tipo": "principal"
+  },
+  {
+   "necessidadeId": "N07-03",
+   "solucaoId": "S055",
+   "tipo": "complementar"
+  },
+  {
+   "necessidadeId": "N07-04",
+   "solucaoId": "S001",
+   "tipo": "principal"
+  },
+  {
+   "necessidadeId": "N07-04",
+   "solucaoId": "S013",
+   "tipo": "complementar"
+  },
+  {
+   "necessidadeId": "N07-05",
+   "solucaoId": "S059",
+   "tipo": "principal"
+  },
+  {
+   "necessidadeId": "N07-05",
+   "solucaoId": "S058",
+   "tipo": "principal"
+  },
+  {
+   "necessidadeId": "N07-05",
+   "solucaoId": "S060",
+   "tipo": "complementar"
+  },
+  {
+   "necessidadeId": "N07-06",
+   "solucaoId": "S061",
+   "tipo": "principal"
+  },
+  {
+   "necessidadeId": "N07-07",
+   "solucaoId": "S062",
+   "tipo": "principal"
+  },
+  {
+   "necessidadeId": "N07-07",
+   "solucaoId": "S056",
+   "tipo": "principal"
+  },
+  {
+   "necessidadeId": "N07-08",
+   "solucaoId": "S063",
+   "tipo": "principal"
+  },
+  {
+   "necessidadeId": "N07-08",
+   "solucaoId": "S060",
+   "tipo": "complementar"
+  },
+  {
+   "necessidadeId": "N07-09",
+   "solucaoId": "S060",
+   "tipo": "principal"
+  },
+  {
+   "necessidadeId": "N07-09",
+   "solucaoId": "S056",
+   "tipo": "principal"
+  },
+  {
+   "necessidadeId": "N07-09",
+   "solucaoId": "S013",
+   "tipo": "complementar"
+  },
+  {
+   "necessidadeId": "N08-01",
+   "solucaoId": "S064",
+   "tipo": "principal"
+  },
+  {
+   "necessidadeId": "N08-01",
+   "solucaoId": "S065",
+   "tipo": "principal"
+  },
+  {
+   "necessidadeId": "N08-01",
+   "solucaoId": "S001",
+   "tipo": "complementar"
+  },
+  {
+   "necessidadeId": "N08-02",
+   "solucaoId": "S066",
+   "tipo": "principal"
+  },
+  {
+   "necessidadeId": "N08-03",
+   "solucaoId": "S067",
+   "tipo": "principal"
+  },
+  {
+   "necessidadeId": "N08-03",
+   "solucaoId": "S068",
+   "tipo": "complementar"
+  },
+  {
+   "necessidadeId": "N08-04",
+   "solucaoId": "S065",
+   "tipo": "principal"
+  },
+  {
+   "necessidadeId": "N08-04",
+   "solucaoId": "S013",
+   "tipo": "principal"
+  },
+  {
+   "necessidadeId": "N08-04",
+   "solucaoId": "S064",
+   "tipo": "complementar"
+  },
+  {
+   "necessidadeId": "N08-05",
+   "solucaoId": "S069",
+   "tipo": "principal"
+  },
+  {
+   "necessidadeId": "N08-06",
+   "solucaoId": "S070",
+   "tipo": "principal"
+  },
+  {
+   "necessidadeId": "N08-06",
+   "solucaoId": "S067",
+   "tipo": "complementar"
+  },
+  {
+   "necessidadeId": "N08-07",
+   "solucaoId": "S068",
+   "tipo": "principal"
+  },
+  {
+   "necessidadeId": "N08-07",
+   "solucaoId": "S001",
+   "tipo": "complementar"
+  },
+  {
+   "necessidadeId": "N08-08",
+   "solucaoId": "S064",
+   "tipo": "principal"
+  },
+  {
+   "necessidadeId": "N08-08",
+   "solucaoId": "S068",
+   "tipo": "principal"
+  },
+  {
+   "necessidadeId": "N08-08",
+   "solucaoId": "S001",
+   "tipo": "complementar"
+  },
+  {
+   "necessidadeId": "N09-01",
+   "solucaoId": "S071",
+   "tipo": "principal"
+  },
+  {
+   "necessidadeId": "N09-01",
+   "solucaoId": "S072",
+   "tipo": "principal"
+  },
+  {
+   "necessidadeId": "N09-01",
+   "solucaoId": "S073",
+   "tipo": "complementar"
+  },
+  {
+   "necessidadeId": "N09-02",
+   "solucaoId": "S072",
+   "tipo": "principal"
+  },
+  {
+   "necessidadeId": "N09-02",
+   "solucaoId": "S074",
+   "tipo": "complementar"
+  },
+  {
+   "necessidadeId": "N09-03",
+   "solucaoId": "S073",
+   "tipo": "principal"
+  },
+  {
+   "necessidadeId": "N09-03",
+   "solucaoId": "S074",
+   "tipo": "complementar"
+  },
+  {
+   "necessidadeId": "N09-04",
+   "solucaoId": "S075",
+   "tipo": "principal"
+  },
+  {
+   "necessidadeId": "N09-04",
+   "solucaoId": "S071",
+   "tipo": "complementar"
+  },
+  {
+   "necessidadeId": "N09-05",
+   "solucaoId": "S017",
+   "tipo": "principal"
+  },
+  {
+   "necessidadeId": "N09-05",
+   "solucaoId": "S075",
+   "tipo": "complementar"
+  },
+  {
+   "necessidadeId": "N09-06",
+   "solucaoId": "S076",
+   "tipo": "principal"
+  },
+  {
+   "necessidadeId": "N09-06",
+   "solucaoId": "S017",
+   "tipo": "principal"
+  },
+  {
+   "necessidadeId": "N09-07",
+   "solucaoId": "S077",
+   "tipo": "principal"
+  },
+  {
+   "necessidadeId": "N09-07",
+   "solucaoId": "S029",
+   "tipo": "principal"
+  },
+  {
+   "necessidadeId": "N09-08",
+   "solucaoId": "S076",
+   "tipo": "principal"
+  },
+  {
+   "necessidadeId": "N09-08",
+   "solucaoId": "S077",
+   "tipo": "complementar"
+  },
+  {
+   "necessidadeId": "N10-01",
+   "solucaoId": "S078",
+   "tipo": "principal"
+  },
+  {
+   "necessidadeId": "N10-02",
+   "solucaoId": "S079",
+   "tipo": "principal"
+  },
+  {
+   "necessidadeId": "N10-03",
+   "solucaoId": "S080",
+   "tipo": "principal"
+  },
+  {
+   "necessidadeId": "N10-04",
+   "solucaoId": "S081",
+   "tipo": "principal"
+  },
+  {
+   "necessidadeId": "N10-05",
+   "solucaoId": "S082",
+   "tipo": "principal"
+  },
+  {
+   "necessidadeId": "N10-06",
+   "solucaoId": "S083",
+   "tipo": "principal"
+  }
+ ],
+ "textos": [
+  {
+   "chave": "boas_vindas_titulo",
+   "tela": "Boas-vindas",
+   "elemento": "Título",
+   "texto": "Descubra sua conexão com o HUB",
+   "limite": 60
+  },
+  {
+   "chave": "boas_vindas_texto",
+   "tela": "Boas-vindas",
+   "elemento": "Texto",
+   "texto": "Em cerca de 2 minutos, mostramos como o HUB Pontos Diversos pode caminhar com você. No final, tem surpresa!",
+   "limite": 200
+  },
+  {
+   "chave": "boas_vindas_botao",
+   "tela": "Boas-vindas",
+   "elemento": "Botão",
+   "texto": "Começar",
+   "limite": 20
+  },
+  {
+   "chave": "perfil_titulo",
+   "tela": "Perfil",
+   "elemento": "Título",
+   "texto": "Quem é você nesta travessia?",
+   "limite": 60
+  },
+  {
+   "chave": "perfil_texto",
+   "tela": "Perfil",
+   "elemento": "Texto",
+   "texto": "Escolha a opção que mais representa você ou sua organização.",
+   "limite": 140
+  },
+  {
+   "chave": "necessidades_titulo",
+   "tela": "Necessidades",
+   "elemento": "Título",
+   "texto": "O que você busca?",
+   "limite": 60
+  },
+  {
+   "chave": "necessidades_texto",
+   "tela": "Necessidades",
+   "elemento": "Texto",
+   "texto": "Escolha até 3 opções.",
+   "limite": 140
+  },
+  {
+   "chave": "necessidades_limite",
+   "tela": "Necessidades",
+   "elemento": "Aviso",
+   "texto": "Escolha até 3 opções",
+   "limite": 60
+  },
+  {
+   "chave": "parceria_titulo",
+   "tela": "Necessidades (parceiro)",
+   "elemento": "Título",
+   "texto": "Que tipo de parceria você imagina?",
+   "limite": 60
+  },
+  {
+   "chave": "cadastro_titulo",
+   "tela": "Cadastro",
+   "elemento": "Título",
+   "texto": "Seu passaporte para o resultado",
+   "limite": 60
+  },
+  {
+   "chave": "cadastro_texto",
+   "tela": "Cadastro",
+   "elemento": "Texto",
+   "texto": "Preencha seus dados para desbloquear sua conexão com o HUB.",
+   "limite": 140
+  },
+  {
+   "chave": "cadastro_consentimento",
+   "tela": "Cadastro",
+   "elemento": "Consentimento (obrigatório)",
+   "texto": "Autorizo o HUB Pontos Diversos a usar meus dados para apresentar soluções e entrar em contato sobre os temas que escolhi.",
+   "limite": 250
+  },
+  {
+   "chave": "cadastro_comunicacoes",
+   "tela": "Cadastro",
+   "elemento": "Aceite opcional",
+   "texto": "Aceito receber novidades do HUB Pontos Diversos.",
+   "limite": 120
+  },
+  {
+   "chave": "cadastro_botao",
+   "tela": "Cadastro",
+   "elemento": "Botão",
+   "texto": "Ver meu resultado",
+   "limite": 30
+  },
+  {
+   "chave": "cadastro_sem_conexao",
+   "tela": "Cadastro",
+   "elemento": "Erro",
+   "texto": "Sem conexão. Tente novamente.",
+   "limite": 80
+  },
+  {
+   "chave": "politica_dados",
+   "tela": "Cadastro",
+   "elemento": "Como usamos seus dados",
+   "texto": "[A SER FORNECIDO PELO HUB] Finalidade, dados coletados, prazo de guarda (24 meses) e canal para pedidos de exclusão.",
+   "limite": 3000
+  },
+  {
+   "chave": "resultado_recomendado",
+   "tela": "Resultado",
+   "elemento": "Título da seção",
+   "texto": "Recomendado para você",
+   "limite": 40
+  },
+  {
+   "chave": "resultado_complementar",
+   "tela": "Resultado",
+   "elemento": "Título da seção",
+   "texto": "Você também pode se interessar por",
+   "limite": 50
+  },
+  {
+   "chave": "resultado_parceiro",
+   "tela": "Resultado (parceiro)",
+   "elemento": "Texto",
+   "texto": "Nossa equipe de parcerias entrará em contato.",
+   "limite": 140
+  },
+  {
+   "chave": "resultado_botao",
+   "tela": "Resultado",
+   "elemento": "Botão",
+   "texto": "Continuar",
+   "limite": 20
+  },
+  {
+   "chave": "roleta_titulo",
+   "tela": "Roleta",
+   "elemento": "Título",
+   "texto": "SUA CONEXÃO COM O HUB MERECE UMA SURPRESA!",
+   "limite": 60
+  },
+  {
+   "chave": "roleta_texto",
+   "tela": "Roleta",
+   "elemento": "Texto",
+   "texto": "Você já descobriu algumas possibilidades de conexão com o HUB Pontos Diversos. Agora chegou a hora de celebrar! Apresente esta tela à nossa equipe e ganhe o direito de girar a nossa ROLETA DE SURPRESAS!",
+   "limite": 300
+  },
+  {
+   "chave": "roleta_botao",
+   "tela": "Roleta",
+   "elemento": "Botão",
+   "texto": "CONCLUÍ MINHA EXPERIÊNCIA!",
+   "limite": 30
+  },
+  {
+   "chave": "roleta_ja_girou",
+   "tela": "Roleta",
+   "elemento": "Aviso",
+   "texto": "Você já girou a roleta neste evento. Obrigado!",
+   "limite": 80
+  },
+  {
+   "chave": "evento_indisponivel",
+   "tela": "Geral",
+   "elemento": "Aviso",
+   "texto": "Esta experiência não está disponível no momento. Acompanhe o HUB em pontosdiversos.org e @pontos.diversos.",
+   "limite": 200
+  },
+  {
+   "chave": "tablet_inatividade",
+   "tela": "Modo tablet",
+   "elemento": "Aviso",
+   "texto": "Ainda está aí?",
+   "limite": 30
+  }
+ ],
+ "eventos": [
+  {
+   "id": "E001",
+   "nome": "[Nome do evento de 10/12 — a definir]",
+   "local": "[Local — a definir]",
+   "inicio": "10/12/2026",
+   "fim": "10/12/2026",
+   "status": "rascunho",
+   "teste": false
+  },
+  {
+   "id": "E000",
+   "nome": "Homologação HUB",
+   "local": "Ambiente de testes",
+   "inicio": "08/12/2026",
+   "fim": "09/12/2026",
+   "status": "rascunho",
+   "teste": true
+  }
+ ],
+ "configuracoes": {
+  "tablet_inatividade_segundos": 90,
+  "tablet_reinicio_apos_conclusao_segundos": 20,
+  "max_necessidades": 3,
+  "max_recomendadas": 5,
+  "max_complementares": 3,
+  "peso_principal": 2,
+  "peso_complementar": 1,
+  "giro_desfazer_minutos": 5,
+  "retencao_dados_meses": 24,
+  "login_tentativas_bloqueio": 5,
+  "login_bloqueio_minutos": 15
+ },
+ "cores": {
+  "roxo_principal": "#602898",
+  "indigo_escuro": "#281060",
+  "lilas_apoio": "#B4A7D6",
+  "cinza_fundo": "#EAEAEA",
+  "azul": "#0890D0",
+  "laranja": "#F08000",
+  "vermelho_laranja": "#F04810",
+  "magenta": "#E01050",
+  "amarelo": "#F8C010",
+  "verde": "#60A828"
+ }
+}

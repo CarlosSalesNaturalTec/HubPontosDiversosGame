@@ -1,5 +1,5 @@
 {
-  "id": "0f96fed9-32b6-4f11-a951-951329781656",
+  "id": "44c424e6-4d2c-41ae-aa4f-c1137ca6fb81",
   "prevId": "00000000-0000-0000-0000-000000000000",
   "version": "7",
   "dialect": "postgresql",
@@ -33,6 +33,19 @@
           "typeSchema": "public",
           "primaryKey": false,
           "notNull": true
+        },
+        "password_hash": {
+          "name": "password_hash",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "must_change_password": {
+          "name": "must_change_password",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": true
         },
         "active": {
           "name": "active",
@@ -165,10 +178,9 @@
       "columns": {
         "id": {
           "name": "id",
-          "type": "uuid",
+          "type": "varchar(24)",
           "primaryKey": true,
-          "notNull": true,
-          "default": "gen_random_uuid()"
+          "notNull": true
         },
         "name": {
           "name": "name",
@@ -189,20 +201,12 @@
           "notNull": true,
           "default": 0
         },
-        "status": {
-          "name": "status",
-          "type": "item_status",
-          "typeSchema": "public",
+        "active": {
+          "name": "active",
+          "type": "boolean",
           "primaryKey": false,
           "notNull": true,
-          "default": "'ativo'"
-        },
-        "created_at": {
-          "name": "created_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": true,
-          "default": "now()"
+          "default": true
         },
         "updated_at": {
           "name": "updated_at",
@@ -330,8 +334,8 @@
           "method": "btree",
           "with": {}
         },
-        "contact_event_whatsapp_uq": {
-          "name": "contact_event_whatsapp_uq",
+        "contact_event_whatsapp_idx": {
+          "name": "contact_event_whatsapp_idx",
           "columns": [
             {
               "expression": "event_id",
@@ -346,8 +350,7 @@
               "nulls": "last"
             }
           ],
-          "isUnique": true,
-          "where": "\"contact\".\"whatsapp\" is not null",
+          "isUnique": false,
           "concurrently": false,
           "method": "btree",
           "with": {}
@@ -430,12 +433,6 @@
           "primaryKey": false,
           "notNull": true
         },
-        "tablet_key": {
-          "name": "tablet_key",
-          "type": "varchar(24)",
-          "primaryKey": false,
-          "notNull": true
-        },
         "name": {
           "name": "name",
           "type": "varchar(120)",
@@ -450,13 +447,13 @@
         },
         "starts_on": {
           "name": "starts_on",
-          "type": "timestamp",
+          "type": "date",
           "primaryKey": false,
           "notNull": false
         },
         "ends_on": {
           "name": "ends_on",
-          "type": "timestamp",
+          "type": "date",
           "primaryKey": false,
           "notNull": false
         },
@@ -559,19 +556,13 @@
         },
         "profile_id": {
           "name": "profile_id",
-          "type": "uuid",
+          "type": "varchar(24)",
           "primaryKey": false,
           "notNull": false
         },
         "need_ids": {
           "name": "need_ids",
-          "type": "uuid[]",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "partnership_type_ids": {
-          "name": "partnership_type_ids",
-          "type": "uuid[]",
+          "type": "varchar(24)[]",
           "primaryKey": false,
           "notNull": false
         },
@@ -583,7 +574,7 @@
         },
         "unit_ids": {
           "name": "unit_ids",
-          "type": "uuid[]",
+          "type": "varchar(24)[]",
           "primaryKey": false,
           "notNull": false
         },
@@ -716,14 +707,13 @@
       "columns": {
         "id": {
           "name": "id",
-          "type": "uuid",
+          "type": "varchar(24)",
           "primaryKey": true,
-          "notNull": true,
-          "default": "gen_random_uuid()"
+          "notNull": true
         },
         "profile_id": {
           "name": "profile_id",
-          "type": "uuid",
+          "type": "varchar(24)",
           "primaryKey": false,
           "notNull": true
         },
@@ -740,20 +730,12 @@
           "notNull": true,
           "default": 0
         },
-        "status": {
-          "name": "status",
-          "type": "item_status",
-          "typeSchema": "public",
+        "active": {
+          "name": "active",
+          "type": "boolean",
           "primaryKey": false,
           "notNull": true,
-          "default": "'ativo'"
-        },
-        "created_at": {
-          "name": "created_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": true,
-          "default": "now()"
+          "default": true
         },
         "updated_at": {
           "name": "updated_at",
@@ -807,13 +789,13 @@
       "columns": {
         "need_id": {
           "name": "need_id",
-          "type": "uuid",
+          "type": "varchar(24)",
           "primaryKey": false,
           "notNull": true
         },
         "solution_id": {
           "name": "solution_id",
-          "type": "uuid",
+          "type": "varchar(24)",
           "primaryKey": false,
           "notNull": true
         },
@@ -868,57 +850,15 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "public.partnership_type": {
-      "name": "partnership_type",
-      "schema": "",
-      "columns": {
-        "id": {
-          "name": "id",
-          "type": "uuid",
-          "primaryKey": true,
-          "notNull": true,
-          "default": "gen_random_uuid()"
-        },
-        "name": {
-          "name": "name",
-          "type": "varchar(80)",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "display_order": {
-          "name": "display_order",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": true,
-          "default": 0
-        },
-        "status": {
-          "name": "status",
-          "type": "item_status",
-          "typeSchema": "public",
-          "primaryKey": false,
-          "notNull": true,
-          "default": "'ativo'"
-        }
-      },
-      "indexes": {},
-      "foreignKeys": {},
-      "compositePrimaryKeys": {},
-      "uniqueConstraints": {},
-      "policies": {},
-      "checkConstraints": {},
-      "isRLSEnabled": false
-    },
     "public.profile": {
       "name": "profile",
       "schema": "",
       "columns": {
         "id": {
           "name": "id",
-          "type": "uuid",
+          "type": "varchar(24)",
           "primaryKey": true,
-          "notNull": true,
-          "default": "gen_random_uuid()"
+          "notNull": true
         },
         "name": {
           "name": "name",
@@ -958,20 +898,12 @@
           "notNull": true,
           "default": 0
         },
-        "status": {
-          "name": "status",
-          "type": "item_status",
-          "typeSchema": "public",
+        "active": {
+          "name": "active",
+          "type": "boolean",
           "primaryKey": false,
           "notNull": true,
-          "default": "'ativo'"
-        },
-        "created_at": {
-          "name": "created_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": true,
-          "default": "now()"
+          "default": true
         },
         "updated_at": {
           "name": "updated_at",
@@ -989,16 +921,108 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
+    "public.session": {
+      "name": "session",
+      "schema": "",
+      "columns": {
+        "token_hash": {
+          "name": "token_hash",
+          "type": "varchar(64)",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "user_id": {
+          "name": "user_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "expires_at": {
+          "name": "expires_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "session_user_idx": {
+          "name": "session_user_idx",
+          "columns": [
+            {
+              "expression": "user_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "session_user_id_app_user_id_fk": {
+          "name": "session_user_id_app_user_id_fk",
+          "tableFrom": "session",
+          "tableTo": "app_user",
+          "columnsFrom": [
+            "user_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.setting": {
+      "name": "setting",
+      "schema": "",
+      "columns": {
+        "key": {
+          "name": "key",
+          "type": "varchar(64)",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "value": {
+          "name": "value",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
     "public.solution": {
       "name": "solution",
       "schema": "",
       "columns": {
         "id": {
           "name": "id",
-          "type": "uuid",
+          "type": "varchar(24)",
           "primaryKey": true,
-          "notNull": true,
-          "default": "gen_random_uuid()"
+          "notNull": true
         },
         "name": {
           "name": "name",
@@ -1019,20 +1043,12 @@
           "notNull": true,
           "default": 0
         },
-        "status": {
-          "name": "status",
-          "type": "item_status",
-          "typeSchema": "public",
+        "active": {
+          "name": "active",
+          "type": "boolean",
           "primaryKey": false,
           "notNull": true,
-          "default": "'ativo'"
-        },
-        "created_at": {
-          "name": "created_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": true,
-          "default": "now()"
+          "default": true
         },
         "updated_at": {
           "name": "updated_at",
@@ -1056,13 +1072,13 @@
       "columns": {
         "solution_id": {
           "name": "solution_id",
-          "type": "uuid",
+          "type": "varchar(24)",
           "primaryKey": false,
           "notNull": true
         },
         "unit_id": {
           "name": "unit_id",
-          "type": "uuid",
+          "type": "varchar(24)",
           "primaryKey": false,
           "notNull": true
         }
@@ -1306,6 +1322,18 @@
           "primaryKey": true,
           "notNull": true
         },
+        "screen": {
+          "name": "screen",
+          "type": "varchar(60)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "element": {
+          "name": "element",
+          "type": "varchar(60)",
+          "primaryKey": false,
+          "notNull": true
+        },
         "value": {
           "name": "value",
           "type": "text",
@@ -1316,7 +1344,7 @@
           "name": "max_length",
           "type": "integer",
           "primaryKey": false,
-          "notNull": false
+          "notNull": true
         },
         "updated_at": {
           "name": "updated_at",
@@ -1367,14 +1395,6 @@
       "values": [
         "admin",
         "operador"
-      ]
-    },
-    "public.item_status": {
-      "name": "item_status",
-      "schema": "public",
-      "values": [
-        "ativo",
-        "inativo"
       ]
     }
   },

@@ -1,10 +1,16 @@
 /**
  * Esquema do banco (Cloud SQL PostgreSQL, southamerica-east1).
  * Ver docs/exploracao-tecnica.md §3.2.
+ *
+ * Conteúdo (perfis, necessidades, soluções, unidades) usa IDs legíveis vindos
+ * da planilha de carga (P01, N01-01, S001, U01); itens criados no admin
+ * recebem IDs com o mesmo prefixo.
+ * Tipos de parceria = necessidades do perfil marcado como parceiro.
  */
 import { sql } from "drizzle-orm";
 import {
   boolean,
+  date,
   index,
   integer,
   jsonb,
@@ -19,75 +25,69 @@ import {
   varchar,
 } from "drizzle-orm/pg-core";
 
-const id = () => uuid("id").primaryKey().defaultRandom();
 const createdAt = () => timestamp("created_at", { withTimezone: true }).notNull().defaultNow();
 const updatedAt = () => timestamp("updated_at", { withTimezone: true }).notNull().defaultNow();
+const contentId = () => varchar("id", { length: 24 }).primaryKey();
 
-export const statusEnum = pgEnum("item_status", ["ativo", "inativo"]);
 export const linkTypeEnum = pgEnum("link_type", ["principal", "complementar"]);
 export const eventStatusEnum = pgEnum("event_status", ["rascunho", "ativo", "encerrado"]);
 export const roleEnum = pgEnum("user_role", ["admin", "operador"]);
 export const journeyModeEnum = pgEnum("journey_mode", ["qr", "tablet"]);
 
-// ─── Conteúdo editável (rascunho do Administrador) ──────────────────────────
+// ─── Conteúdo editável ──────────────────────────────────────────────────────
 
 export const businessUnit = pgTable("business_unit", {
-  id: id(),
+  id: contentId(),
   name: varchar("name", { length: 80 }).notNull(),
   description: varchar("description", { length: 140 }),
   displayOrder: integer("display_order").notNull().default(0),
-  status: statusEnum("status").notNull().default("ativo"),
-  createdAt: createdAt(),
+  active: boolean("active").notNull().default(true),
   updatedAt: updatedAt(),
 });
 
 export const profile = pgTable("profile", {
-  id: id(),
+  id: contentId(),
   name: varchar("name", { length: 80 }).notNull(),
   description: varchar("description", { length: 140 }),
   title: varchar("title", { length: 40 }),
   titleDescription: varchar("title_description", { length: 280 }),
-  /** Perfil "Quero ser parceiro(a)": usa tipos de parceria em vez de necessidades. */
   isPartner: boolean("is_partner").notNull().default(false),
   displayOrder: integer("display_order").notNull().default(0),
-  status: statusEnum("status").notNull().default("ativo"),
-  createdAt: createdAt(),
+  active: boolean("active").notNull().default(true),
   updatedAt: updatedAt(),
 });
 
 export const need = pgTable(
   "need",
   {
-    id: id(),
-    profileId: uuid("profile_id")
+    id: contentId(),
+    profileId: varchar("profile_id", { length: 24 })
       .notNull()
       .references(() => profile.id),
     name: varchar("name", { length: 140 }).notNull(),
     displayOrder: integer("display_order").notNull().default(0),
-    status: statusEnum("status").notNull().default("ativo"),
-    createdAt: createdAt(),
+    active: boolean("active").notNull().default(true),
     updatedAt: updatedAt(),
   },
   (t) => [index("need_profile_idx").on(t.profileId)],
 );
 
 export const solution = pgTable("solution", {
-  id: id(),
+  id: contentId(),
   name: varchar("name", { length: 80 }).notNull(),
   description: varchar("description", { length: 140 }),
   displayOrder: integer("display_order").notNull().default(0),
-  status: statusEnum("status").notNull().default("ativo"),
-  createdAt: createdAt(),
+  active: boolean("active").notNull().default(true),
   updatedAt: updatedAt(),
 });
 
 export const solutionUnit = pgTable(
   "solution_unit",
   {
-    solutionId: uuid("solution_id")
+    solutionId: varchar("solution_id", { length: 24 })
       .notNull()
       .references(() => solution.id),
-    unitId: uuid("unit_id")
+    unitId: varchar("unit_id", { length: 24 })
       .notNull()
       .references(() => businessUnit.id),
   },
@@ -97,10 +97,10 @@ export const solutionUnit = pgTable(
 export const needSolution = pgTable(
   "need_solution",
   {
-    needId: uuid("need_id")
+    needId: varchar("need_id", { length: 24 })
       .notNull()
       .references(() => need.id),
-    solutionId: uuid("solution_id")
+    solutionId: varchar("solution_id", { length: 24 })
       .notNull()
       .references(() => solution.id),
     type: linkTypeEnum("type").notNull(),
@@ -108,18 +108,18 @@ export const needSolution = pgTable(
   (t) => [primaryKey({ columns: [t.needId, t.solutionId] })],
 );
 
-export const partnershipType = pgTable("partnership_type", {
-  id: id(),
-  name: varchar("name", { length: 80 }).notNull(),
-  displayOrder: integer("display_order").notNull().default(0),
-  status: statusEnum("status").notNull().default("ativo"),
-});
-
 export const uiText = pgTable("ui_text", {
   key: varchar("key", { length: 64 }).primaryKey(),
+  screen: varchar("screen", { length: 60 }).notNull(),
+  element: varchar("element", { length: 60 }).notNull(),
   value: text("value").notNull(),
-  maxLength: integer("max_length"),
+  maxLength: integer("max_length").notNull(),
   updatedAt: updatedAt(),
+});
+
+export const setting = pgTable("setting", {
+  key: varchar("key", { length: 64 }).primaryKey(),
+  value: integer("value").notNull(),
 });
 
 /**
@@ -127,7 +127,7 @@ export const uiText = pgTable("ui_text", {
  * gera uma nova versão; a jornada guarda a versão vigente no seu início.
  */
 export const contentVersion = pgTable("content_version", {
-  id: id(),
+  id: uuid("id").primaryKey().defaultRandom(),
   snapshot: jsonb("snapshot").notNull(),
   publishedAt: timestamp("published_at", { withTimezone: true }).notNull().defaultNow(),
   publishedBy: uuid("published_by"),
@@ -138,13 +138,12 @@ export const contentVersion = pgTable("content_version", {
 export const event = pgTable(
   "event",
   {
-    id: id(),
+    id: uuid("id").primaryKey().defaultRandom(),
     slug: varchar("slug", { length: 40 }).notNull(),
-    tabletKey: varchar("tablet_key", { length: 24 }).notNull(),
     name: varchar("name", { length: 120 }).notNull(),
     location: varchar("location", { length: 120 }),
-    startsOn: timestamp("starts_on", { mode: "string", withTimezone: false }),
-    endsOn: timestamp("ends_on", { mode: "string", withTimezone: false }),
+    startsOn: date("starts_on"),
+    endsOn: date("ends_on"),
     status: eventStatusEnum("status").notNull().default("rascunho"),
     isTest: boolean("is_test").notNull().default(false),
     idleTimeoutSeconds: smallint("idle_timeout_seconds").notNull().default(90),
@@ -157,7 +156,7 @@ export const event = pgTable(
 export const contact = pgTable(
   "contact",
   {
-    id: id(),
+    id: uuid("id").primaryKey().defaultRandom(),
     eventId: uuid("event_id")
       .notNull()
       .references(() => event.id),
@@ -174,18 +173,16 @@ export const contact = pgTable(
     updatedAt: updatedAt(),
   },
   (t) => [
-    // Regra (Q12): e-mail prevalece; WhatsApp é atualizado.
+    // D6: e-mail prevalece; WhatsApp é atualizado.
     uniqueIndex("contact_event_email_uq").on(t.eventId, t.email).where(sql`${t.email} is not null`),
-    uniqueIndex("contact_event_whatsapp_uq")
-      .on(t.eventId, t.whatsapp)
-      .where(sql`${t.whatsapp} is not null`),
+    index("contact_event_whatsapp_idx").on(t.eventId, t.whatsapp),
   ],
 );
 
 export const journey = pgTable(
   "journey",
   {
-    id: id(),
+    id: uuid("id").primaryKey().defaultRandom(),
     eventId: uuid("event_id")
       .notNull()
       .references(() => event.id),
@@ -194,12 +191,11 @@ export const journey = pgTable(
       .notNull()
       .references(() => contentVersion.id),
     mode: journeyModeEnum("mode").notNull(),
-    profileId: uuid("profile_id"),
-    needIds: uuid("need_ids").array(),
-    partnershipTypeIds: uuid("partnership_type_ids").array(),
-    /** Resultado calculado (soluções, pontuações, seções) — congelado. */
+    profileId: varchar("profile_id", { length: 24 }),
+    needIds: varchar("need_ids", { length: 24 }).array(),
+    /** Resultado calculado e congelado (soluções, pontuação, seções). */
     result: jsonb("result"),
-    unitIds: uuid("unit_ids").array(),
+    unitIds: varchar("unit_ids", { length: 24 }).array(),
     // Funil (US 5.1)
     startedAt: timestamp("started_at", { withTimezone: true }).notNull().defaultNow(),
     profileAt: timestamp("profile_at", { withTimezone: true }),
@@ -217,7 +213,7 @@ export const journey = pgTable(
 export const spinCode = pgTable(
   "spin_code",
   {
-    id: id(),
+    id: uuid("id").primaryKey().defaultRandom(),
     eventId: uuid("event_id")
       .notNull()
       .references(() => event.id),
@@ -237,7 +233,7 @@ export const spinCode = pgTable(
 
 /** Histórico de giros e desfazer (US 2.1 C5). */
 export const spinLog = pgTable("spin_log", {
-  id: id(),
+  id: uuid("id").primaryKey().defaultRandom(),
   spinCodeId: uuid("spin_code_id")
     .notNull()
     .references(() => spinCode.id),
@@ -246,16 +242,18 @@ export const spinLog = pgTable("spin_log", {
   at: createdAt(),
 });
 
-// ─── Usuários e auditoria ───────────────────────────────────────────────────
-// Tabelas de sessão/conta são geradas pelo Better Auth na Onda 1.
+// ─── Usuários, sessões e auditoria ──────────────────────────────────────────
 
 export const appUser = pgTable(
   "app_user",
   {
-    id: id(),
+    id: uuid("id").primaryKey().defaultRandom(),
     name: varchar("name", { length: 120 }).notNull(),
     email: varchar("email", { length: 254 }).notNull(),
     role: roleEnum("role").notNull(),
+    passwordHash: text("password_hash").notNull(),
+    /** Senha definida pelo admin: obriga troca no primeiro acesso. */
+    mustChangePassword: boolean("must_change_password").notNull().default(true),
     active: boolean("active").notNull().default(true),
     failedAttempts: smallint("failed_attempts").notNull().default(0),
     lockedUntil: timestamp("locked_until", { withTimezone: true }),
@@ -264,10 +262,24 @@ export const appUser = pgTable(
   (t) => [uniqueIndex("app_user_email_uq").on(t.email)],
 );
 
+export const session = pgTable(
+  "session",
+  {
+    /** SHA-256 do token do cookie (o token em si nunca é gravado). */
+    tokenHash: varchar("token_hash", { length: 64 }).primaryKey(),
+    userId: uuid("user_id")
+      .notNull()
+      .references(() => appUser.id),
+    expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+    createdAt: createdAt(),
+  },
+  (t) => [index("session_user_idx").on(t.userId)],
+);
+
 export const auditLog = pgTable(
   "audit_log",
   {
-    id: id(),
+    id: uuid("id").primaryKey().defaultRandom(),
     userId: uuid("user_id"),
     action: varchar("action", { length: 64 }).notNull(),
     entity: varchar("entity", { length: 64 }).notNull(),
