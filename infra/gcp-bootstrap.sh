@@ -50,13 +50,28 @@ gcloud iam service-accounts create travessia-deploy --display-name="Travessia de
 RUN_SA="travessia-run@$PROJECT_ID.iam.gserviceaccount.com"
 DEPLOY_SA="travessia-deploy@$PROJECT_ID.iam.gserviceaccount.com"
 
+# Contas recém-criadas levam alguns segundos para propagar no IAM: repete com espera.
+retry() {
+  local n
+  for n in 1 2 3 4 5 6 7 8 9 10; do
+    "$@" && return 0
+    echo "  … aguardando propagação do IAM (tentativa $n/10)" >&2
+    sleep 10
+  done
+  echo "✖ falhou: $*" >&2
+  return 1
+}
+for sa in "$RUN_SA" "$DEPLOY_SA"; do
+  retry gcloud iam service-accounts describe "$sa" >/dev/null 2>&1
+done
+
 for role in roles/cloudsql.client roles/secretmanager.secretAccessor roles/recaptchaenterprise.agent; do
-  gcloud projects add-iam-policy-binding "$PROJECT_ID" --member="serviceAccount:$RUN_SA" --role="$role" --condition=None >/dev/null
+  retry gcloud projects add-iam-policy-binding "$PROJECT_ID" --member="serviceAccount:$RUN_SA" --role="$role" --condition=None >/dev/null
 done
 for role in roles/run.admin roles/artifactregistry.writer; do
-  gcloud projects add-iam-policy-binding "$PROJECT_ID" --member="serviceAccount:$DEPLOY_SA" --role="$role" --condition=None >/dev/null
+  retry gcloud projects add-iam-policy-binding "$PROJECT_ID" --member="serviceAccount:$DEPLOY_SA" --role="$role" --condition=None >/dev/null
 done
-gcloud iam service-accounts add-iam-policy-binding "$RUN_SA" \
+retry gcloud iam service-accounts add-iam-policy-binding "$RUN_SA" \
   --member="serviceAccount:$DEPLOY_SA" --role=roles/iam.serviceAccountUser >/dev/null
 
 echo "▶ Workload Identity Federation (GitHub Actions sem chave JSON)"
@@ -66,7 +81,7 @@ gcloud iam workload-identity-pools providers create-oidc github \
   --issuer-uri="https://token.actions.githubusercontent.com" \
   --attribute-mapping="google.subject=assertion.sub,attribute.repository=assertion.repository" \
   --attribute-condition="assertion.repository=='$GITHUB_REPO'" || true
-gcloud iam service-accounts add-iam-policy-binding "$DEPLOY_SA" \
+retry gcloud iam service-accounts add-iam-policy-binding "$DEPLOY_SA" \
   --role=roles/iam.workloadIdentityUser \
   --member="principalSet://iam.googleapis.com/projects/$PROJECT_NUMBER/locations/global/workloadIdentityPools/github/attribute.repository/$GITHUB_REPO" >/dev/null
 
