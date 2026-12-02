@@ -8,6 +8,9 @@ export const metadata = { title: "Admin — Travessia de Conexões" };
 
 const NAV = [
   { href: "/admin", label: "Eventos" },
+  { href: "/admin/conteudo", label: "Conteúdo" },
+  { href: "/admin/relatorios", label: "Relatórios" },
+  { href: "/admin/contatos", label: "Contatos" },
   { href: "/admin/usuarios", label: "Usuários" },
   { href: "/operador", label: "Validar giros" },
 ];
@@ -17,14 +20,14 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   return (
     <div className="min-h-dvh">
       <header className="border-b border-indigo/10 bg-raised">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-8 gap-y-2 px-4 py-3 sm:px-6">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-2 px-4 py-3 sm:px-6">
           <Wordmark />
-          <nav aria-label="Administração" className="flex flex-1 flex-wrap gap-1">
+          <nav aria-label="Administração" className="flex flex-1 flex-wrap gap-0.5">
             {NAV.map((n) => (
               <Link
                 key={n.href}
                 href={n.href}
-                className="inline-flex min-h-11 items-center rounded-full px-4 font-semibold text-indigo hover:bg-indigo/5"
+                className="inline-flex min-h-11 items-center rounded-full px-3 font-semibold text-indigo hover:bg-indigo/5"
               >
                 {n.label}
               </Link>

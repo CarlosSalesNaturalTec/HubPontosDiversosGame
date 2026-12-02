@@ -11,6 +11,7 @@ const d = url ? describe : describe.skip;
 type Mods = {
   journey: typeof import("./journey");
   spin: typeof import("./spin");
+  reports: typeof import("./reports");
   db: typeof import("@/db");
   schema: typeof import("@/db/schema");
   pw: typeof import("./password");
@@ -39,6 +40,7 @@ d("serviços (integração)", () => {
     m = {
       journey: await import("./journey"),
       spin: await import("./spin"),
+      reports: await import("./reports"),
       db: await import("@/db"),
       schema: await import("@/db/schema"),
       pw: await import("./password"),
@@ -156,5 +158,30 @@ d("serviços (integração)", () => {
     const again = await m.journey.registerJourney(j2.journeyId, "P03", ["N03-02"], reg({ email: "giro@t.com", whatsapp: "71911112222" }));
     expect(again.code).toBe(r.code);
     expect(again.alreadySpun).toBe(true);
+  });
+
+  it("relatórios: funil, distribuição e contatos refletem as jornadas (US 5.1–5.3)", async () => {
+    const f = { eventIds: [eventId], includeTests: false };
+    const fun = await m.reports.funnel(f);
+    expect(fun.started).toBeGreaterThan(0);
+    expect(fun.registered).toBeLessThanOrEqual(fun.started);
+    expect(fun.spins).toBe(1);
+    const none = await m.reports.funnel({ eventIds: [eventId], includeTests: false, from: "2000-01-01", to: "2000-01-02" });
+    expect(none.started).toBe(0);
+
+    const dist = await m.reports.distributions(f);
+    expect(dist.profiles.map((p) => p.id)).toContain("P02");
+    expect(dist.units.length).toBeGreaterThan(0);
+
+    const rows = await m.reports.contactRows(f);
+    const giro = rows.find((r) => r.email === "giro@t.com")!;
+    expect(giro.spunAt).not.toBeNull();
+    expect(giro.journeys).toBe(2);
+    const partner = rows.find((r) => r.email === "p@p.com")!;
+    expect(partner.isPartner).toBe(true);
+    expect(partner.solutionNames).toEqual([]);
+    expect(partner.partnershipTypes).toHaveLength(2);
+    expect(await m.reports.contactRows({ ...f, q: "71911112222" })).toHaveLength(1);
+    expect(await m.reports.contactRows({ ...f, profileId: "P10" })).toHaveLength(1);
   });
 });
